@@ -31,7 +31,7 @@ export function ResultsInsights({ state, cards }: Props) {
         {t.interests.insights.headline(ins.pursueNowCount, ins.exploreDeepCount)}
       </p>
       {tips.length > 0 && (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-clay-silver">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-clay-stone">
           {tips.map((tip, i) => (
             <li key={i}>{tip}</li>
           ))}

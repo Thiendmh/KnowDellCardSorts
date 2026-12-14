@@ -51,7 +51,7 @@ export function ResultsPageClient() {
           titleEn="Your results"
           titleVi="Kết quả của bạn"
         />
-        <div className="container max-w-5xl py-6 text-clay-silver">
+        <div className="container max-w-5xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>

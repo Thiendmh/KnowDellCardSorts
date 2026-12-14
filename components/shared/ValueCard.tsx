@@ -44,16 +44,16 @@ export function ValueCard({
       <div className="flex items-start gap-2">
         {typeof rank === "number" && (
           <span
-            className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-clay-black font-mono text-[10px] font-bold text-white"
+            className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-clay-black font-mono text-[11px] font-bold text-white"
           >
             {rank}
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <div className="font-bold leading-tight text-clay-black text-[13px]">{card.en}</div>
-          <div className="text-[11px] text-clay-silver">{card.vi}</div>
+          <div className="text-[15px] font-bold leading-tight text-clay-black">{card.en}</div>
+          <div className="text-[13px] leading-snug text-clay-stone">{card.vi}</div>
           {!compact && (
-            <div className="mt-1 text-[10px] leading-[1.4] text-clay-charcoal">
+            <div className="mt-1 text-xs leading-normal text-clay-charcoal">
               {description}
             </div>
           )}

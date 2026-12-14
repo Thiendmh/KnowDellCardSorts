@@ -59,7 +59,7 @@ export function ChoicesPageClient() {
           titleEn="Compare your choices"
           titleVi="So sánh các lựa chọn"
         />
-        <div className="container max-w-5xl py-6 text-clay-silver">
+        <div className="container max-w-5xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -87,7 +87,7 @@ export function ChoicesPageClient() {
         </div>
         <div>
           <h2 className="mb-2 text-lg font-semibold">{t.choices.section2}</h2>
-          <p className="mb-3 text-sm text-clay-silver">
+          <p className="mb-3 text-sm text-clay-stone">
             {t.choices.section2Help} <strong>3</strong>, <strong>2</strong>,{" "}
             <strong>1</strong>, <strong>−1</strong>, <strong>?</strong>.
           </p>

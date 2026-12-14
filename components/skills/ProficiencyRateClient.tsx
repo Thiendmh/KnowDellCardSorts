@@ -80,7 +80,7 @@ export function ProficiencyRateClient() {
           titleEn={t.skills.proficiency.titleEn}
           titleVi={t.skills.proficiency.titleVi}
         />
-        <div className="container max-w-3xl py-6 text-clay-silver">{t.common.loading}</div>
+        <div className="container max-w-3xl py-6 text-clay-stone">{t.common.loading}</div>
       </main>
     );
   }
@@ -98,7 +98,7 @@ export function ProficiencyRateClient() {
           <div className="text-sm font-semibold">
             {t.skills.proficiency.counter(ratedCount, total)}
           </div>
-          <p className="mt-0.5 text-xs text-clay-silver">{t.skills.proficiency.subtitle}</p>
+          <p className="mt-0.5 text-xs text-clay-stone">{t.skills.proficiency.subtitle}</p>
         </div>
 
         <div className="space-y-6">
@@ -107,7 +107,7 @@ export function ProficiencyRateClient() {
             if (cards.length === 0) return null;
             return (
               <section key={lvl}>
-                <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-clay-silver">
+                <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-clay-stone">
                   {t.skills.proficiency.groupLabel(t.skills.enjoyment.buckets[lvl], cards.length)}
                 </h2>
                 <div className="space-y-2">

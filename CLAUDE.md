@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev        # Dev server on http://localhost:3000
+npm run dev        # Dev server on http://localhost:3000 (no basePath locally)
 npm run build      # Production build (runs ESLint + TS check)
 npm run start      # Serve production build
 npm run lint       # next lint
@@ -18,12 +18,16 @@ No test runner is configured. Verify changes by running `npm run build` (catches
 
 **Single-user, frontend-only Next.js 14 App Router app.** No backend, no auth, no API routes. All state lives in Zustand and persists to `localStorage`.
 
-Two independent card-sorting decks share the same layout shell, UI primitives, and i18n system:
+Four independent card-sorting decks share the same layout shell, UI primitives, and i18n system:
 
 | Deck | Cards | localStorage key | Routes |
 |---|---|---|---|
 | Career Values | 54 | `career-values-v1` | `/` → `/instructions` → `/sort` → `/rank` → `/choices` → `/results` |
 | Motivated Skills | 51 | `motivated-skills-v1` | `/skills` → `/skills/enjoyment` → `/skills/proficiency` → `/skills/results` |
+| Occupational Interests | 52 | `occupational-interest-v1` | `/interests` → `/interests/sort` → `/interests/rank` → `/interests/exposure` → `/interests/results` |
+| Leisure Activities | 48 | `leisure-activities-v1` | `/leisure` → `/leisure/sort` → `/leisure/rank` → `/leisure/frequency` → `/leisure/results` |
+
+`components/interests/*` and `components/leisure/*` (and their stores/libs) are near-identical copies — a change to one almost always needs the same change in the other.
 
 Each deck has its own Zustand store and `resetAll()` that clears **only its own** localStorage key — never the other deck's.
 
@@ -87,7 +91,7 @@ Sort pages (both decks) run dual input modes simultaneously:
 - **Desktop:** `@dnd-kit/core` — `useDraggable`, `useDroppable`, `DragOverlay`
 - **Mobile:** tapping a card opens a Radix `Dialog` sheet with bucket buttons
 
-`PointerSensor` uses `activationConstraint: { distance: 6 }` so taps don't trigger drags.
+`MouseSensor` (not `PointerSensor` — touch drag is intentionally disabled) uses `activationConstraint: { distance: 6 }` so clicks don't trigger drags.
 
 **Rank page** uses `@dnd-kit/sortable` for drag handles + up/down arrow buttons (`sm:hidden`) for mobile.
 
@@ -123,11 +127,24 @@ Results render in `SKILL_GROUPS_ORDERED = ["motivated","developmental","burnout"
 
 ### Deck registry
 
-`data/decks.ts` holds all 4 Knowdell decks. `status: "available" | "coming-soon"` controls the landing page badge and CTA. Decks 3 and 4 are `"coming-soon"`.
+`data/decks.ts` holds all 4 Knowdell decks. `status: "available" | "coming-soon"` controls the landing page badge and CTA. All four are currently `"available"`.
 
 ### UI primitives
 
 `components/ui/` contains shadcn-style primitives (`Button`, `Card`, `Dialog`, `Select`, `Accordion`, `Progress`, `Input`, `Label`). They depend on `@radix-ui/*` + `class-variance-authority` + `tailwind-merge`. Do not introduce a different component library.
+
+### Styling rules (accessibility)
+
+- **Secondary text uses `text-clay-stone` (#696660)**, never `text-clay-silver` — silver (#9f9b93) is ~2.6:1 on cream and is for borders/decoration only. `--muted-foreground` maps to stone.
+- **Minimum text size is 12px (`text-xs`)**; card titles in `ValueCard` are 15px. Don't reintroduce `text-[10px]`/`text-[11px]`.
+- **`.clay-btn`** is a quiet transition for utility buttons. Add **`.clay-btn-pop`** (tilt + hard shadow) only on primary CTAs (landing CTAs, deck card CTA, sticky footer Continue).
+- Global `:focus-visible` outline and a `prefers-reduced-motion` block live in `globals.css`.
+- `<html lang>` defaults to `vi` and is kept in sync by `components/shared/HtmlLangSync.tsx`.
+- Landing page must render without waiting for hydration (static export needs real HTML) — don't add `if (!hydrated) return null` there.
+
+### Deployment
+
+GitHub Pages via `.github/workflows/deploy.yml`. `next.config.mjs` reads `basePath` from `NEXT_PUBLIC_BASE_PATH`, which the workflow sets from `configure-pages`' `base_path` output. Locally it is empty.
 
 ### Print CSS
 

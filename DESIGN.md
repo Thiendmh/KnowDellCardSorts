@@ -302,3 +302,12 @@ What makes Clay truly distinctive is its hover micro-animations: buttons on hove
 5. Hover animations are the signature — rotation + hard shadow, not subtle fades
 6. Generous radius: 24px cards, 40px sections — nothing looks sharp or corporate
 7. Three weights: 600 (headings), 500 (UI), 400 (body) — strict roles
+
+## App-Specific Overrides (Knowdell Card Sorts)
+
+These override the reference system above where it conflicts with accessibility:
+
+- **Secondary text is Clay Stone (`#696660`)**, not Warm Silver. Silver is ~2.6:1 on cream and fails WCAG AA; keep it for borders and decoration only.
+- **Minimum text size is 12px.** Card titles are 15px, card descriptions 12px.
+- **The tilt + hard-shadow hover (`.clay-btn-pop`) is reserved for primary CTAs.** Utility controls (language toggle, Home, Back, assign-sheet options) use the quiet `.clay-btn` transition so targets don't move under the pointer.
+- Motion is disabled under `prefers-reduced-motion`; every interactive element gets a visible `:focus-visible` outline.

@@ -47,21 +47,21 @@ export function LeisureSortBucketColumn({
     >
       <div className="mb-2 flex items-center justify-between">
         <div
-          className="text-[11px] font-semibold uppercase tracking-[1px]"
+          className="text-xs font-semibold uppercase tracking-[1px]"
           style={{
             color: isTopBucket
               ? "var(--deck-color, #fc7981)"
               : isNegative
               ? "#c0272d"
-              : "#9f9b93",
+              : "#696660",
           }}
         >
           {t.leisure.activityLevels[bucket].label}
         </div>
         <div
           className={cn(
-            "rounded-full px-2 py-0.5 text-[10px] font-bold",
-            underfilled ? "bg-red-100 text-red-700" : !isRegular ? "bg-clay-oat-light text-clay-silver" : "",
+            "rounded-full px-2 py-0.5 text-xs font-bold",
+            underfilled ? "bg-red-100 text-red-700" : !isRegular ? "bg-clay-oat-light text-clay-stone" : "",
           )}
           style={
             isRegular && !underfilled
@@ -74,7 +74,7 @@ export function LeisureSortBucketColumn({
       </div>
       <div className="min-h-20 flex-1 space-y-1.5">
         {cards.length === 0 ? (
-          <div className="flex items-center justify-center rounded-xl border border-dashed border-clay-oat py-6 text-[11px] text-clay-silver">
+          <div className="flex items-center justify-center rounded-xl border border-dashed border-clay-oat py-6 text-xs text-clay-stone">
             {t.leisure.sort.unsortedLabel}
           </div>
         ) : (

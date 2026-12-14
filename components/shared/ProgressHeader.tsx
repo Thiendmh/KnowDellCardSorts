@@ -27,15 +27,15 @@ export function ProgressHeader({ step, titleEn, titleVi, total = DEFAULT_TOTAL }
         style={{ backgroundColor: "var(--deck-color, #078a52)" }}
       />
 
-      <div className="container max-w-5xl px-24 py-4 sm:px-28">
+      <div className="container max-w-5xl px-4 pb-4 pt-14 sm:px-28 sm:pt-4">
         <div className="mb-2">
-          <div className="text-[10px] font-semibold uppercase tracking-[1.08px] text-clay-silver">
+          <div className="text-xs font-semibold uppercase tracking-[1.08px] text-clay-stone">
             {t.progress(displayStep, total)}
           </div>
           <h1 className="text-lg font-bold leading-tight tracking-[-0.4px] text-clay-black sm:text-xl">
             {primaryTitle}
           </h1>
-          <p className="text-xs text-clay-silver">{secondaryTitle}</p>
+          <p className="text-xs text-clay-stone">{secondaryTitle}</p>
         </div>
 
         {/* Progress track */}

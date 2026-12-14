@@ -16,7 +16,7 @@
     --secondary: 40 31% 90%;         /* #eee9df oat-light */
     --secondary-foreground: 0 0% 0%;
     --muted: 40 31% 90%;             /* #eee9df */
-    --muted-foreground: 40 6% 60%;   /* #9f9b93 warm-silver */
+    --muted-foreground: 40 4% 39%;   /* #696660 clay-stone (AA on cream) */
     --accent: 40 31% 90%;
     --accent-foreground: 0 0% 0%;
     --destructive: 0 84% 60%;
@@ -38,6 +38,13 @@
   * {
     border-color: hsl(var(--border));
   }
+  html {
+    scroll-behavior: smooth;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
   html,
   body {
     @apply bg-clay-cream text-clay-black antialiased;
@@ -46,12 +53,13 @@
 }
 
 @layer utilities {
-  /* Clay button hover animation — add to any interactive button */
+  /* Quiet interactive transition — utility buttons (toggles, back, sheet options) */
   .clay-btn {
-    transition: background-color 0.15s, color 0.15s, transform 0.2s, box-shadow 0.2s;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.2s, box-shadow 0.2s;
   }
+  /* Signature Clay tilt — primary CTAs only (add alongside .clay-btn) */
   @media (hover: hover) {
-    .clay-btn:hover:not(:disabled) {
+    .clay-btn-pop:hover:not(:disabled) {
       transform: rotateZ(-2deg) translateY(-10%);
       box-shadow: var(--shadow-hover);
     }
@@ -60,6 +68,22 @@
   /* Clay card shadow */
   .shadow-clay {
     box-shadow: var(--shadow-clay);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .clay-btn-pop:hover:not(:disabled) {
+    transform: none;
   }
 }
 

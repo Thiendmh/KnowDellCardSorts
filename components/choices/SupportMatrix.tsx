@@ -28,7 +28,7 @@ export function SupportMatrix() {
 
   if (choices.length < 2) {
     return (
-      <div className="rounded-md border border-dashed p-6 text-center text-sm text-clay-silver">
+      <div className="rounded-md border border-dashed p-6 text-center text-sm text-clay-stone">
         {t.choices.emptyMatrix}
       </div>
     );
@@ -74,7 +74,7 @@ export function SupportMatrix() {
                       <div className="text-sm font-semibold leading-tight">
                         {card.en}
                       </div>
-                      <div className="text-xs text-clay-silver">
+                      <div className="text-xs text-clay-stone">
                         {card.vi}
                       </div>
                     </div>
@@ -96,7 +96,7 @@ export function SupportMatrix() {
                           className={cn(
                             "h-9",
                             value === undefined &&
-                              "border-destructive/60 text-clay-silver",
+                              "border-destructive/60 text-clay-stone",
                           )}
                         >
                           <SelectValue placeholder="—" />
@@ -105,7 +105,7 @@ export function SupportMatrix() {
                           {SUPPORT_OPTIONS.map((opt) => (
                             <SelectItem key={opt.display} value={String(opt.value)}>
                               <span className="font-mono">{opt.display}</span>
-                              <span className="ml-2 text-xs text-clay-silver">
+                              <span className="ml-2 text-xs text-clay-stone">
                                 {t.support[String(opt.value)]}
                               </span>
                             </SelectItem>

@@ -92,7 +92,7 @@ export function InterestsExposureClient() {
           titleEn={t.interests.exposure.titleEn}
           titleVi={t.interests.exposure.title}
         />
-        <div className="container max-w-4xl py-6 text-clay-silver">
+        <div className="container max-w-4xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -108,10 +108,10 @@ export function InterestsExposureClient() {
         titleVi={t.interests.exposure.title}
       />
       <div className="container max-w-4xl space-y-4 py-4">
-        <p className="text-sm text-clay-silver">
+        <p className="text-sm text-clay-stone">
           {t.interests.exposure.instruction}
         </p>
-        <p className="text-xs text-clay-silver">
+        <p className="text-xs text-clay-stone">
           {t.interests.exposure.counter(doneCount, totalCards)}
         </p>
         {TOP_INTEREST_BUCKETS.map((b) => (

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { LanguageToggle } from "@/components/shared/LanguageToggle";
 import { HomeButton } from "@/components/shared/HomeButton";
+import { HtmlLangSync } from "@/components/shared/HtmlLangSync";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -25,8 +26,9 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="vi">
       <body className={`${plusJakarta.variable} ${spaceMono.variable}`}>
+        <HtmlLangSync />
         <HomeButton />
         <LanguageToggle />
         {children}

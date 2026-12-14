@@ -31,14 +31,14 @@ export function DeckCard({ deck }: DeckCardProps) {
 
       <div className="mt-2 mb-3 flex items-center justify-between">
         <span
-          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.5px]"
+          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.5px]"
           style={
             available
               ? {
                   backgroundColor: `${deck.swatchColor}20`,
                   color: deck.swatchColor,
                 }
-              : { backgroundColor: "#eee9df", color: "#9f9b93" }
+              : { backgroundColor: "#eee9df", color: "#696660" }
           }
         >
           {!available && <Lock className="h-2.5 w-2.5" />}
@@ -49,7 +49,7 @@ export function DeckCard({ deck }: DeckCardProps) {
       <div className="mb-1 text-base font-bold leading-tight text-clay-black">
         {deck.nameEn}
       </div>
-      <div className="mb-3 text-xs text-clay-silver">{deck.nameVi}</div>
+      <div className="mb-3 text-xs text-clay-stone">{deck.nameVi}</div>
 
       <p className="flex-1 text-sm leading-relaxed text-clay-charcoal">{purpose}</p>
 
@@ -57,7 +57,7 @@ export function DeckCard({ deck }: DeckCardProps) {
         {available ? (
           <Link
             href={deck.href}
-            className="clay-btn flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold"
+            className="clay-btn clay-btn-pop flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-semibold"
             style={{
               backgroundColor: deck.swatchColor,
               color: deck.swatchTextColor,
@@ -69,7 +69,7 @@ export function DeckCard({ deck }: DeckCardProps) {
         ) : (
           <button
             disabled
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-clay-oat py-2.5 text-sm font-semibold text-clay-silver opacity-60 cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-clay-oat py-2.5 text-sm font-semibold text-clay-stone opacity-60 cursor-not-allowed"
           >
             <Lock className="h-3.5 w-3.5" />
             {t.landing.comingSoon}

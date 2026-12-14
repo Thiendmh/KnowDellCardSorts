@@ -55,7 +55,8 @@ const config: Config = {
           oat: "#dad4c8",
           "oat-light": "#eee9df",
           black: "#000000",
-          silver: "#9f9b93",
+          silver: "#9f9b93", // borders/decoration only — fails AA as text
+          stone: "#696660", // secondary text (≥4.5:1 on cream, white, oat-light)
           charcoal: "#55534e",
         },
         matcha: {

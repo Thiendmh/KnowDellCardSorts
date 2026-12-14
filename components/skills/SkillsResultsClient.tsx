@@ -61,7 +61,7 @@ export function SkillsResultsClient() {
           titleEn={t.skills.results.titleEn}
           titleVi={t.skills.results.titleVi}
         />
-        <div className="container max-w-3xl py-6 text-clay-silver">
+        <div className="container max-w-3xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>

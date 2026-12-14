@@ -90,7 +90,7 @@ export function RankPageClient() {
           titleEn="Rank your top 8 from most to least important"
           titleVi="Xếp hạng 8 giá trị quan trọng nhất (1 = quan trọng nhất)"
         />
-        <div className="container max-w-3xl py-6 text-clay-silver">
+        <div className="container max-w-3xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -133,7 +133,7 @@ export function RankPageClient() {
             </div>
           </SortableContext>
         </DndContext>
-        <p className="mt-4 text-sm text-clay-silver">{t.rank.tip}</p>
+        <p className="mt-4 text-sm text-clay-stone">{t.rank.tip}</p>
       </section>
 
       <StickyFooterActions

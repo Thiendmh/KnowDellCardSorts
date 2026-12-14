@@ -62,7 +62,7 @@ export function InterestsResultsClient() {
           titleEn={t.interests.results.titleEn}
           titleVi={t.interests.results.title}
         />
-        <div className="container max-w-4xl py-6 text-clay-silver">
+        <div className="container max-w-4xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -78,7 +78,7 @@ export function InterestsResultsClient() {
         titleVi={t.interests.results.title}
       />
       <div className="container max-w-4xl space-y-4 py-4">
-        <p className="text-sm text-clay-silver">
+        <p className="text-sm text-clay-stone">
           {t.interests.results.subtitle}
         </p>
         <ResultsInsights state={state} cards={occupationalInterestCards} />

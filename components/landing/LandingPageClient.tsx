@@ -14,7 +14,6 @@ export function LandingPageClient() {
   const setLanguage = useCardSortStore((s) => s.setLanguage);
   const current = hydrated ? lang : "vi";
 
-  if (!hydrated) return null;
 
   return (
     <main className="min-h-dvh bg-clay-cream">
@@ -25,13 +24,13 @@ export function LandingPageClient() {
         </span>
         <div className="flex items-center gap-2">
           {/* Language toggle inline in nav */}
-          <div className="flex items-center rounded-full border border-clay-oat bg-clay-cream p-0.5 shadow-clay font-mono text-[11px] font-bold">
+          <div className="flex items-center rounded-full border border-clay-oat bg-clay-cream p-0.5 shadow-clay font-mono text-xs font-bold">
             <button
               type="button"
               onClick={() => setLanguage("vi")}
               aria-pressed={current === "vi"}
               className={`clay-btn rounded-full px-3 py-1 transition-colors ${
-                current === "vi" ? "bg-clay-black text-white" : "text-clay-silver"
+                current === "vi" ? "bg-clay-black text-white" : "text-clay-stone"
               }`}
             >
               VI
@@ -41,15 +40,15 @@ export function LandingPageClient() {
               onClick={() => setLanguage("en")}
               aria-pressed={current === "en"}
               className={`clay-btn rounded-full px-3 py-1 transition-colors ${
-                current === "en" ? "bg-clay-black text-white" : "text-clay-silver"
+                current === "en" ? "bg-clay-black text-white" : "text-clay-stone"
               }`}
             >
               EN
             </button>
           </div>
           <Link
-            href="/instructions"
-            className="clay-btn inline-flex items-center gap-1.5 rounded-full bg-clay-black px-4 py-2 text-sm font-semibold text-white shadow-clay hover:bg-matcha-600"
+            href="#decks"
+            className="clay-btn clay-btn-pop inline-flex items-center gap-1.5 rounded-full bg-clay-black px-4 py-2 text-sm font-semibold text-white shadow-clay hover:bg-matcha-600"
           >
             {lang === "en" ? "Start Sorting" : "Bắt đầu"}
             <ArrowRight className="h-4 w-4" />
@@ -59,7 +58,7 @@ export function LandingPageClient() {
 
       {/* ——— HERO ——— */}
       <section className="mx-auto max-w-4xl px-6 pb-16 pt-16 sm:px-10 sm:pt-20">
-        <div className="mb-4 text-[11px] font-semibold uppercase tracking-[1.08px] text-clay-silver">
+        <div className="mb-4 text-xs font-semibold uppercase tracking-[1.08px] text-clay-stone">
           {t.landing.heroBadge}
         </div>
         <h1 className="text-5xl font-bold leading-[1.02] tracking-[-2px] text-clay-black sm:text-6xl sm:tracking-[-2.5px]">
@@ -80,8 +79,8 @@ export function LandingPageClient() {
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
-            href="/instructions"
-            className="clay-btn inline-flex items-center gap-2 rounded-full bg-clay-black px-7 py-3.5 text-base font-semibold text-white shadow-clay hover:bg-matcha-600"
+            href="#decks"
+            className="clay-btn clay-btn-pop inline-flex items-center gap-2 rounded-full bg-clay-black px-7 py-3.5 text-base font-semibold text-white shadow-clay hover:bg-matcha-600"
           >
             {t.landing.ctaTry}
             <ArrowRight className="h-4 w-4" />
@@ -96,9 +95,9 @@ export function LandingPageClient() {
       </section>
 
       {/* ——— METHODOLOGY (Matcha swatch) ——— */}
-      <section id="methodology" className="bg-matcha-800 px-6 py-16 sm:px-10">
+      <section id="methodology" className="scroll-mt-14 bg-matcha-800 px-6 py-16 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-3 text-[11px] font-semibold uppercase tracking-[1.08px] text-matcha-300">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[1.08px] text-matcha-300">
             {lang === "en" ? "The Methodology" : "Phương pháp"}
           </div>
           <h2 className="text-4xl font-bold leading-tight tracking-[-1.2px] text-white sm:text-[40px]">
@@ -108,7 +107,7 @@ export function LandingPageClient() {
             {t.landing.methodologyBody}
           </p>
           <div className="mt-6 inline-block max-w-md rounded-2xl border border-white/15 bg-white/8 p-5">
-            <div className="mb-2 text-[11px] font-semibold uppercase tracking-[1px] text-matcha-300">
+            <div className="mb-2 text-xs font-semibold uppercase tracking-[1px] text-matcha-300">
               {t.landing.methodologyWhoTitle}
             </div>
             <p className="text-sm leading-relaxed text-white">
@@ -119,15 +118,15 @@ export function LandingPageClient() {
       </section>
 
       {/* ——— DECKS (cream) ——— */}
-      <section className="border-t border-clay-oat-light px-6 py-16 sm:px-10">
+      <section id="decks" className="scroll-mt-14 border-t border-clay-oat-light px-6 py-16 sm:px-10">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-3 text-[11px] font-semibold uppercase tracking-[1.08px] text-clay-silver">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[1.08px] text-clay-stone">
             {lang === "en" ? "The Decks" : "Các bộ bài"}
           </div>
           <h2 className="text-3xl font-bold tracking-[-1px] text-clay-black sm:text-4xl">
             {t.landing.decksTitle}
           </h2>
-          <p className="mt-2 text-base text-clay-silver">{t.landing.decksSubtitle}</p>
+          <p className="mt-2 text-base text-clay-stone">{t.landing.decksSubtitle}</p>
           <div className="mt-10">
             <DeckGrid />
           </div>
@@ -137,7 +136,7 @@ export function LandingPageClient() {
       {/* ——— HOW IT WORKS (Lemon swatch) ——— */}
       <section className="bg-lemon-500 px-6 py-16 sm:px-10">
         <div className="mx-auto max-w-3xl">
-          <div className="mb-3 text-[11px] font-semibold uppercase tracking-[1.08px] text-clay-charcoal">
+          <div className="mb-3 text-xs font-semibold uppercase tracking-[1.08px] text-clay-charcoal">
             {lang === "en" ? "How It Works" : "Cách hoạt động"}
           </div>
           <h2 className="text-3xl font-bold tracking-[-1px] text-clay-black sm:text-4xl">
@@ -169,11 +168,11 @@ export function LandingPageClient() {
           <h2 className="text-3xl font-bold tracking-[-1.2px] text-clay-black sm:text-4xl">
             {t.landing.finalCtaTitle}
           </h2>
-          <p className="mt-3 text-clay-silver">{t.landing.finalCtaBody}</p>
+          <p className="mt-3 text-clay-stone">{t.landing.finalCtaBody}</p>
           <div className="mt-8">
             <Link
-              href="/instructions"
-              className="clay-btn inline-flex items-center gap-2 rounded-full bg-clay-black px-7 py-3.5 text-base font-semibold text-white shadow-clay hover:bg-matcha-600"
+              href="#decks"
+              className="clay-btn clay-btn-pop inline-flex items-center gap-2 rounded-full bg-clay-black px-7 py-3.5 text-base font-semibold text-white shadow-clay hover:bg-matcha-600"
             >
               {t.landing.ctaTry}
               <ArrowRight className="h-4 w-4" />
@@ -185,8 +184,8 @@ export function LandingPageClient() {
       {/* ——— FOOTER ——— */}
       <footer className="border-t border-clay-oat px-6 py-6 sm:px-10">
         <div className="mx-auto flex max-w-4xl items-center justify-between">
-          <span className="font-mono text-[11px] text-clay-silver">KNOWDELL CARD SORTS</span>
-          <span className="text-[11px] text-clay-silver">{t.common.privacyFooter}</span>
+          <span className="font-mono text-xs text-clay-stone">KNOWDELL CARD SORTS</span>
+          <span className="text-xs text-clay-stone">{t.common.privacyFooter}</span>
         </div>
       </footer>
     </main>

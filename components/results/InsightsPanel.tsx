@@ -40,7 +40,7 @@ export function InsightsPanel() {
 
   if (insights.length === 0) {
     return (
-      <div className="rounded-md border border-dashed p-4 text-sm text-clay-silver">
+      <div className="rounded-md border border-dashed p-4 text-sm text-clay-stone">
         {t.results.emptyInsights}
       </div>
     );

@@ -110,7 +110,7 @@ export function SortPageClient() {
           titleEn="Sort your 54 career values"
           titleVi="Phân loại 54 giá trị nghề nghiệp"
         />
-        <div className="container max-w-6xl py-6 text-clay-silver">
+        <div className="container max-w-6xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>

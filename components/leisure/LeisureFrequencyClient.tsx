@@ -92,7 +92,7 @@ export function LeisureFrequencyClient() {
           titleEn={t.leisure.frequency.titleEn}
           titleVi={t.leisure.frequency.title}
         />
-        <div className="container max-w-4xl py-6 text-clay-silver">
+        <div className="container max-w-4xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -108,10 +108,10 @@ export function LeisureFrequencyClient() {
         titleVi={t.leisure.frequency.title}
       />
       <div className="container max-w-4xl space-y-4 py-4">
-        <p className="text-sm text-clay-silver">
+        <p className="text-sm text-clay-stone">
           {t.leisure.frequency.instruction}
         </p>
-        <p className="text-xs text-clay-silver">
+        <p className="text-xs text-clay-stone">
           {t.leisure.frequency.counter(doneCount, totalCards)}
         </p>
         {TOP_LEISURE_BUCKETS.map((b) => (

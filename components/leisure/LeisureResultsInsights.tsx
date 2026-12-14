@@ -28,7 +28,7 @@ export function LeisureResultsInsights({ state, cards }: Props) {
         {t.leisure.insights.headline(ins.priorityCount, ins.keepActiveCount)}
       </p>
       {tips.length > 0 && (
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-clay-silver">
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-clay-stone">
           {tips.map((tip, i) => (
             <li key={i}>{tip}</li>
           ))}

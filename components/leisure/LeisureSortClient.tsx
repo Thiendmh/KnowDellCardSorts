@@ -128,7 +128,7 @@ export function LeisureSortClient() {
           titleEn={t.leisure.sort.titleEn}
           titleVi={t.leisure.sort.title}
         />
-        <div className="container max-w-6xl py-6 text-clay-silver">
+        <div className="container max-w-6xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -156,7 +156,7 @@ export function LeisureSortClient() {
         onDragEnd={handleDragEnd}
       >
         <div className="container max-w-6xl space-y-4 py-4">
-          <div className="text-sm text-clay-silver">
+          <div className="text-sm text-clay-stone">
             {t.leisure.sort.counter(sortedCount, total)}
           </div>
           <LeisureSortBucketColumn

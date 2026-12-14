@@ -54,11 +54,11 @@ export function LeisureResultsGroupSection({
           </div>
         </AccordionTrigger>
         <AccordionContent className="px-4 pb-4">
-          <p className="mb-3 text-sm text-clay-silver">
+          <p className="mb-3 text-sm text-clay-stone">
             {meta.description}
           </p>
           {cards.length === 0 ? (
-            <p className="text-sm text-clay-silver">
+            <p className="text-sm text-clay-stone">
               {t.leisure.results.emptyGroup}
             </p>
           ) : (
@@ -74,14 +74,14 @@ export function LeisureResultsGroupSection({
                 return (
                   <div key={card.id} className="flex items-start gap-2">
                     {group === "priority" && (
-                      <span className="shrink-0 text-xs text-clay-silver">
+                      <span className="shrink-0 text-xs text-clay-stone">
                         {t.leisure.results.rankIndex(idx + 1)}
                       </span>
                     )}
                     <div className="min-w-0 flex-1">
                       <ValueCard card={card} compact>
                         {showFrequency && frequencyLabel && (
-                          <span className="shrink-0 text-xs text-clay-silver">
+                          <span className="shrink-0 text-xs text-clay-stone">
                             {t.leisure.results.frequencyBadge(frequencyLabel)}
                           </span>
                         )}

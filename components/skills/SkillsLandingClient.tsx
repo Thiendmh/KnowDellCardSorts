@@ -28,16 +28,16 @@ export function SkillsLandingClient() {
   return (
     <main className="min-h-dvh bg-clay-cream" style={DECK_STYLE}>
       <section className="container max-w-3xl py-12 sm:py-16">
-        <div className="text-xs uppercase tracking-wide text-clay-silver">
+        <div className="text-xs uppercase tracking-wide text-clay-stone">
           {t.skills.common.deckNameEn} · {t.skills.common.deckName}
         </div>
         <h1 className="mt-2 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
           {titlePrimary}
         </h1>
         {titlePrimary !== titleSecondary && (
-          <p className="mt-1 text-lg text-clay-silver">{titleSecondary}</p>
+          <p className="mt-1 text-lg text-clay-stone">{titleSecondary}</p>
         )}
-        <p className="mt-5 max-w-2xl text-base leading-relaxed text-clay-silver">
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-clay-stone">
           {t.skills.intro.body}
         </p>
 
@@ -59,7 +59,7 @@ export function SkillsLandingClient() {
                   <Icon className="h-4 w-4 text-[var(--deck-color)]" />
                 </div>
                 <div className="mt-2 font-semibold">{s.label}</div>
-                <p className="mt-1 text-sm text-clay-silver">{s.body}</p>
+                <p className="mt-1 text-sm text-clay-stone">{s.body}</p>
               </li>
             );
           })}

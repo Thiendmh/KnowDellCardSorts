@@ -5,8 +5,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // If you are deploying to https://<username>.github.io/<repository-name>/
-  basePath: '/KnowDellCardSorts',
+  // Empty locally (http://localhost:3000/). The GitHub Pages workflow sets
+  // NEXT_PUBLIC_BASE_PATH to "/<repository-name>" at build time.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || '',
 };
 
 export default nextConfig;

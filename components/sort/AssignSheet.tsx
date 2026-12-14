@@ -38,7 +38,7 @@ export function AssignSheet({ card, currentBucket, onClose, onAssign }: AssignSh
               <DialogTitle className="text-clay-black font-bold tracking-tight">
                 {card.en}
               </DialogTitle>
-              <p className="text-sm text-clay-silver">{card.vi}</p>
+              <p className="text-sm text-clay-stone">{card.vi}</p>
               <p className="text-xs text-clay-charcoal">{pickCardDesc(card, lang)}</p>
             </DialogHeader>
             <div className="grid grid-cols-1 gap-2">

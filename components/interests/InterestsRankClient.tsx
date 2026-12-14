@@ -100,7 +100,7 @@ export function InterestsRankClient() {
           titleEn={t.interests.rank.titleEn}
           titleVi={t.interests.rank.title}
         />
-        <div className="container max-w-6xl py-6 text-clay-silver">
+        <div className="container max-w-6xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -116,7 +116,7 @@ export function InterestsRankClient() {
         titleVi={t.interests.rank.title}
       />
       <div className="container max-w-4xl space-y-4 py-4">
-        <p className="text-sm text-clay-silver">
+        <p className="text-sm text-clay-stone">
           {t.interests.rank.instruction}
         </p>
         <RankSizeSelect

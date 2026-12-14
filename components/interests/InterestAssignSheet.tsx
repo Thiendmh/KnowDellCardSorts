@@ -48,7 +48,7 @@ export function InterestAssignSheet({
               <DialogTitle className="font-bold tracking-tight text-clay-black">
                 {card.en}
               </DialogTitle>
-              <p className="text-sm text-clay-silver">{card.vi}</p>
+              <p className="text-sm text-clay-stone">{card.vi}</p>
               <p className="text-xs text-clay-charcoal">{pickCardDesc(card, lang)}</p>
             </DialogHeader>
             <div className="grid grid-cols-1 gap-2">

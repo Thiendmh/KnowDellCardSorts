@@ -128,7 +128,7 @@ export function InterestsSortClient() {
           titleEn={t.interests.sort.titleEn}
           titleVi={t.interests.sort.title}
         />
-        <div className="container max-w-6xl py-6 text-clay-silver">
+        <div className="container max-w-6xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
       </main>
@@ -156,7 +156,7 @@ export function InterestsSortClient() {
         onDragEnd={handleDragEnd}
       >
         <div className="container max-w-6xl space-y-4 py-4">
-          <div className="text-sm text-clay-silver">
+          <div className="text-sm text-clay-stone">
             {t.interests.sort.counter(sortedCount, total)}
           </div>
           <InterestSortBucketColumn

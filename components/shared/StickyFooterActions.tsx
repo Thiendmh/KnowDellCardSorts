@@ -30,7 +30,7 @@ export function StickyFooterActions({
   };
 
   const continueClasses =
-    "clay-btn inline-flex min-w-36 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold shadow-clay transition-colors disabled:cursor-not-allowed disabled:opacity-[0.45]";
+    "clay-btn clay-btn-pop inline-flex min-w-36 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold shadow-clay transition-colors disabled:cursor-not-allowed disabled:opacity-[0.45]";
 
   const continueBtn = (
     <button
@@ -59,7 +59,7 @@ export function StickyFooterActions({
             </Link>
           )}
           {hint && (
-            <span className="hidden text-xs text-clay-silver sm:inline">{hint}</span>
+            <span className="hidden text-xs text-clay-stone sm:inline">{hint}</span>
           )}
         </div>
 
@@ -74,7 +74,7 @@ export function StickyFooterActions({
       </div>
 
       {hint && (
-        <div className="container max-w-5xl pb-3 text-xs text-clay-silver sm:hidden">
+        <div className="container max-w-5xl pb-3 text-xs text-clay-stone sm:hidden">
           {hint}
         </div>
       )}

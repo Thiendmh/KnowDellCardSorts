@@ -32,7 +32,7 @@ export function ExposureSectionAccordion({ bucket, cards, exposure, onChange }: 
             <span className="font-semibold">
               {t.interests.exposure.sectionHeader(bucketLabel, count)}
             </span>
-            <span className="ml-4 shrink-0 text-xs text-clay-silver">
+            <span className="ml-4 shrink-0 text-xs text-clay-stone">
               {doneCount} / {count}
             </span>
           </div>

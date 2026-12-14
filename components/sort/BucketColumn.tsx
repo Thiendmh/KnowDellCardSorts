@@ -43,19 +43,19 @@ export function BucketColumn({
     >
       <div className="mb-2 flex items-center justify-between">
         <div
-          className="text-[11px] font-semibold uppercase tracking-[1px]"
-          style={{ color: labelColor ?? "#9f9b93" }}
+          className="text-xs font-semibold uppercase tracking-[1px]"
+          style={{ color: labelColor ?? "#696660" }}
         >
           {t.buckets[bucket]}
         </div>
         <div
           className={cn(
-            "rounded-full px-2 py-0.5 text-[10px] font-bold",
+            "rounded-full px-2 py-0.5 text-xs font-bold",
             isAlways && cards.length === ALWAYS_LIMIT
               ? "text-white"
               : overLimit
               ? "bg-red-100 text-red-700"
-              : "bg-clay-oat-light text-clay-silver",
+              : "bg-clay-oat-light text-clay-stone",
           )}
           style={
             isAlways && cards.length === ALWAYS_LIMIT
@@ -74,7 +74,7 @@ export function BucketColumn({
         )}
       >
         {cards.length === 0 ? (
-          <div className="flex items-center justify-center rounded-xl border border-dashed border-clay-oat py-6 text-[11px] text-clay-silver">
+          <div className="flex items-center justify-center rounded-xl border border-dashed border-clay-oat py-6 text-xs text-clay-stone">
             {t.sort.dropHere}
           </div>
         ) : (

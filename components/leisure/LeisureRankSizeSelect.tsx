@@ -20,7 +20,7 @@ export function LeisureRankSizeSelect({ value, onChange, eligibleCount }: Props)
   const t = useT();
   return (
     <div className="flex items-center gap-2">
-      <label className="text-sm text-clay-silver">
+      <label className="text-sm text-clay-stone">
         {t.leisure.rank.sizeSelectLabel}
       </label>
       <Select

@@ -26,8 +26,8 @@ export function LanguageToggle() {
         type="button"
         onClick={() => setLanguage("vi")}
         aria-pressed={current === "vi"}
-        className={`clay-btn rounded-full px-3 py-1 font-mono text-[11px] font-bold transition-colors ${
-          current === "vi" ? "bg-clay-black text-white" : "text-clay-silver"
+        className={`clay-btn rounded-full px-3 py-1 font-mono text-xs font-bold transition-colors ${
+          current === "vi" ? "bg-clay-black text-white" : "text-clay-stone"
         }`}
       >
         VI
@@ -36,8 +36,8 @@ export function LanguageToggle() {
         type="button"
         onClick={() => setLanguage("en")}
         aria-pressed={current === "en"}
-        className={`clay-btn rounded-full px-3 py-1 font-mono text-[11px] font-bold transition-colors ${
-          current === "en" ? "bg-clay-black text-white" : "text-clay-silver"
+        className={`clay-btn rounded-full px-3 py-1 font-mono text-xs font-bold transition-colors ${
+          current === "en" ? "bg-clay-black text-white" : "text-clay-stone"
         }`}
       >
         EN
