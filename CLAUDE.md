@@ -90,7 +90,7 @@ const dict = getDict(lang);   // i18n/index.ts — server-safe, no hooks
 
 `Dict = typeof vi` — TypeScript infers the shape from `i18n/vi.ts`. Do **not** add `as const` to the vi/en objects; function values in the dict (e.g. `counter: (n) => \`${n} / 51\``) require mutable inference. Both `i18n/vi.ts` and `i18n/en.ts` must have identical structure. Adding a key to one requires adding it to the other.
 
-Top-level i18n namespaces: `common`, `languageToggle`, `progress`, `buckets`, `bucketShort`, `support`, `landing`, `instructions`, `sort`, `rank`, `choices`, `results`, `reset`, `insights`, `clipboard`, `skills`. The `skills` namespace covers the full Motivated Skills deck.
+Top-level i18n namespaces: `common`, `languageToggle`, `progress`, `buckets`, `bucketShort`, `support`, `landing`, `instructions`, `sort`, `rank`, `choices`, `results`, `reset`, `insights`, `clipboard`, `sortBoard`, `home`, `profile`, `skills`, `interests`, `leisure`. The `skills` namespace covers the full Motivated Skills deck.
 
 ### Bilingual display
 
@@ -98,7 +98,12 @@ There is **no language toggle that hides text** — both languages show simultan
 
 ### Desktop vs mobile interaction
 
-All four sort steps render `components/shared/SortBoard` (which owns the DnD context, `SortBucketColumn`s and the `AssignSheet` dialog); each deck only supplies labels, per-bucket badge/colour rules and its `onAssign`. Sort pages run dual input modes simultaneously:
+All four sort steps render `components/shared/SortBoard`; each deck only supplies labels, per-bucket badge/colour rules and its `onAssign` (return `false` when a move is refused, e.g. the Always cap). The board has two views over the same store state:
+
+- **Focus** (default while any card is unsorted): one card at a time, a button per level, keys `1`–`5` to assign and `Z` to undo, "later" to defer a card. Undo history and the deferred queue are component state, not persisted.
+- **Board** (forced once nothing is unsorted): the pile + one column per level, for review.
+
+The board view runs dual input modes simultaneously:
 - **Desktop:** `@dnd-kit/core` — `useDraggable`, `useDroppable`, `DragOverlay`
 - **Mobile:** tapping a card opens a Radix `Dialog` sheet with bucket buttons
 
@@ -135,6 +140,11 @@ Results render in `SKILL_GROUPS_ORDERED = ["motivated","developmental","burnout"
 - *Controlled*: `open`, `onOpenChange`, `onConfirm`, plus optional `title?`, `body?`, `confirmLabel?` for deck-specific strings
 
 **`HomeButton`** — fixed top-left, hidden on `/`, `no-print`. Uses `useHydrated()` for stable pre-hydration render.
+
+### Deck progress and backup
+
+- `lib/deckProgress.ts` (pure) + `hooks/useDeckProgress.ts` — status (`not-started` / `in-progress` / `completed`), sorted count and `resumeHref` (first unfinished step) for each deck. The landing deck cards use it; keep it in step with the route guards when a flow changes.
+- `lib/backup.ts` + `components/landing/BackupPanel.tsx` — export/import of the four localStorage entries as one JSON file. Entries keep zustand's `{ state, version }` envelope, so importing an old backup goes through each store's `migrate` via `persist.rehydrate()`. A new deck needs its key added to `BACKUP_KEYS` and the zod schema.
 
 ### Deck registry
 

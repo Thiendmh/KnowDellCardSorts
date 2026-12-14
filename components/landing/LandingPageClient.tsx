@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useT, useLanguage } from "@/i18n";
 import { DeckGrid } from "./DeckGrid";
+import { BackupPanel } from "./BackupPanel";
 import { useCardSortStore } from "@/store/useCardSortStore";
 import { useHydrated } from "@/hooks/useHydrated";
 
@@ -180,6 +181,8 @@ export function LandingPageClient() {
           </div>
         </div>
       </section>
+
+      <BackupPanel />
 
       {/* ——— FOOTER ——— */}
       <footer className="border-t border-clay-oat px-6 py-6 sm:px-10">

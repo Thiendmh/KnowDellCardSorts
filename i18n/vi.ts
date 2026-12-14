@@ -12,7 +12,7 @@ export const vi = {
     home: "Trang chủ",
     private: "Riêng tư — chạy hoàn toàn trong trình duyệt",
     privacyFooter:
-      "Dữ liệu của bạn chỉ lưu trong localStorage. Dùng \"Reset tất cả\" ở trang kết quả để xóa.",
+      "Dữ liệu của bạn chỉ lưu trong trình duyệt này (localStorage).",
   },
 
   languageToggle: {
@@ -54,7 +54,7 @@ export const vi = {
     heroSubtitle: "Sắp xếp giá trị, kỹ năng, sở thích — hiểu rõ chính mình",
     heroDesc:
       "Một bộ công cụ tự khai vấn giúp bạn hiểu sâu về giá trị, kỹ năng, sở thích và hoạt động giải trí của bản thân để có lựa chọn nghề nghiệp và cuộc sống phù hợp hơn.",
-    ctaTry: "Thử bộ Giá trị nghề nghiệp",
+    ctaTry: "Chọn bộ thẻ để bắt đầu",
     ctaLearn: "Tìm hiểu phương pháp",
 
     methodologyTitle: "Phương pháp Knowdell Card Sort là gì?",
@@ -88,9 +88,9 @@ export const vi = {
       },
     ],
 
-    finalCtaTitle: "Bắt đầu với bộ Giá trị nghề nghiệp",
+    finalCtaTitle: "Sẵn sàng bắt đầu?",
     finalCtaBody:
-      "Bộ thẻ đầu tiên đã sẵn sàng — chỉ mất 15–25 phút để có kết quả đầu tiên.",
+      "Chọn một bộ thẻ — mỗi bộ chỉ mất khoảng 15–25 phút.",
   },
 
   instructions: {
@@ -175,6 +175,18 @@ export const vi = {
     print: "In",
     copied: "Đã sao chép kết quả",
     copyFailed: "Không sao chép được — thử chọn và sao chép thủ công.",
+    verdictLabel: "Phù hợp nhất với giá trị của bạn",
+    verdictTieLabel: "Đồng hạng dẫn đầu",
+    verdictTieBody:
+      "Các lựa chọn này ngang điểm và ngang số xung đột. Hãy nhìn kỹ 3 giá trị đứng đầu của bạn để phân định.",
+    verdictHeading: "Kết luận",
+    scoreOf: (score: number, max: number) => `${score} / ${max} điểm`,
+    supportN: (n: number) => `${n} hỗ trợ`,
+    conflictN: (n: number) => `${n} xung đột`,
+    unknownN: (n: number) => `${n} không rõ`,
+    unknownCaveat: (n: number) =>
+      `Còn ${n} ô "Không rõ" — thứ hạng có thể đổi khi bạn biết thêm.`,
+    detailHeading: "Chi tiết so sánh",
   },
 
   reset: {
@@ -206,6 +218,83 @@ export const vi = {
       unknown: "Không rõ",
       conflict: "Xung đột",
     },
+  },
+
+  sortBoard: {
+    viewLabel: "Chế độ xem",
+    focusView: "Từng thẻ",
+    boardView: "Bảng",
+    progress: (done: number, total: number) => `${done} / ${total} thẻ`,
+    prompt: "Thẻ này thuộc nhóm nào?",
+    undo: "Hoàn tác",
+    skip: "Để sau",
+    shortcutHint: "Phím 1–5 để chọn nhóm · Z để hoàn tác",
+  },
+
+  home: {
+    profileNav: "Hồ sơ của tôi",
+    statusInProgress: (sorted: number, total: number) =>
+      `Đang làm · ${sorted}/${total} thẻ`,
+    statusCompleted: "Đã hoàn thành",
+    resume: "Tiếp tục",
+    viewResults: "Xem kết quả",
+    dataTitle: "Dữ liệu của bạn",
+    dataBody:
+      "Mọi thứ chỉ nằm trong trình duyệt này. Xuất file để sao lưu hoặc chuyển sang thiết bị khác.",
+    exportBtn: "Xuất file sao lưu",
+    importBtn: "Nhập từ file",
+    exported: "Đã tải file sao lưu",
+    nothingToExport: "Chưa có dữ liệu để xuất.",
+    importConfirmTitle: "Ghi đè dữ liệu hiện tại?",
+    importConfirmBody: (n: number) =>
+      `File chứa dữ liệu của ${n} bộ thẻ. Tiến trình hiện tại của các bộ thẻ đó trên trình duyệt này sẽ bị thay thế.`,
+    importConfirm: "Nhập và ghi đè",
+    imported: "Đã nhập dữ liệu",
+    importInvalid:
+      "File không hợp lệ — hãy chọn file sao lưu do ứng dụng này xuất ra.",
+  },
+
+  profile: {
+    titleEn: "Your career profile",
+    titleVi: "Hồ sơ nghề nghiệp của bạn",
+    eyebrow: "Tổng hợp 4 bộ thẻ",
+    intro:
+      "Bốn bộ thẻ nhìn bạn từ bốn góc. Đặt chúng cạnh nhau để thấy bức tranh chung.",
+    completed: (done: number, total: number) =>
+      `Đã hoàn thành ${done}/${total} bộ thẻ`,
+    valuesTitle: "Giá trị cốt lõi",
+    valuesHint: "8 giá trị hàng đầu, theo thứ tự ưu tiên",
+    skillsTitle: "Kỹ năng tạo động lực",
+    skillsHint: "Thích dùng và làm tốt",
+    skillsDevelopmental: "Muốn phát triển",
+    skillsBurnout: "Dễ kiệt sức",
+    interestsTitle: "Nghề muốn theo đuổi",
+    interestsHint: "Các nghề bạn xếp hạng cao nhất",
+    interestsExplore: "Nên tìm hiểu sâu",
+    leisureTitle: "Hoạt động ưu tiên",
+    leisureHint: "Các hoạt động bạn xếp hạng cao nhất",
+    leisureKeep: "Nên duy trì",
+    notStarted: "Chưa làm bộ thẻ này.",
+    inProgress: "Bộ thẻ này đang làm dở.",
+    start: "Bắt đầu",
+    resume: "Tiếp tục",
+    viewDetail: "Xem chi tiết",
+    more: (n: number) => `+${n} nữa`,
+    none: "Không có thẻ nào",
+    reflectTitle: "Câu hỏi để suy ngẫm",
+    reflect: [
+      "Công việc hiện tại (hoặc lựa chọn bạn đang cân nhắc) tôn trọng được bao nhiêu trong 3 giá trị đứng đầu?",
+      "Nghề nào trong danh sách theo đuổi cho bạn dùng nhiều kỹ năng tạo động lực nhất?",
+      "Kỹ năng nào ở nhóm dễ kiệt sức đang chiếm nhiều thời gian của bạn — có thể giảm bớt không?",
+      "Hoạt động ưu tiên nào ngoài công việc đang bị bỏ quên, và tuần này bạn có thể làm gì cho nó?",
+    ],
+    copy: "Sao chép hồ sơ",
+    copied: "Đã sao chép hồ sơ",
+    copyFailed: "Không sao chép được — thử chọn và sao chép thủ công.",
+    print: "In",
+    empty: "Hoàn thành ít nhất một bộ thẻ để bắt đầu thấy hồ sơ của bạn.",
+    clipboardHeader: "HỒ SƠ NGHỀ NGHIỆP",
+    linkFromResults: "Xem hồ sơ tổng hợp",
   },
 
   skills: {

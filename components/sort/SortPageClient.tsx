@@ -73,6 +73,7 @@ export function SortPageClient() {
     // The store enforces the Always cap; we only surface the refusal.
     const result = assignCard(cardId, bucket);
     if (!result.ok) toast.error(t.sort.toastAlwaysFull(ALWAYS_LIMIT));
+    return result.ok;
   }
 
   function handleContinue() {

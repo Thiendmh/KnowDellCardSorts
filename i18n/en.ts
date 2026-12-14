@@ -13,7 +13,7 @@ export const en: Dict = {
     home: "Home",
     private: "Private — runs entirely in your browser",
     privacyFooter:
-      "Your data is saved in localStorage only. Use \"Reset all\" on the results page to clear.",
+      "Your data is saved in this browser only (localStorage).",
   },
 
   languageToggle: {
@@ -55,7 +55,7 @@ export const en: Dict = {
     heroSubtitle: "Sort values, skills, and interests — know yourself better",
     heroDesc:
       "A self-coaching toolkit that helps you understand your values, skills, interests, and leisure preferences so you can make career and life choices that actually fit.",
-    ctaTry: "Try the Career Values deck",
+    ctaTry: "Choose a deck to begin",
     ctaLearn: "Learn about the method",
 
     methodologyTitle: "What is the Knowdell Card Sort method?",
@@ -89,9 +89,9 @@ export const en: Dict = {
       },
     ],
 
-    finalCtaTitle: "Start with the Career Values deck",
+    finalCtaTitle: "Ready to begin?",
     finalCtaBody:
-      "The first deck is ready — 15–25 minutes to your first result.",
+      "Pick a deck — each takes about 15–25 minutes.",
   },
 
   instructions: {
@@ -176,6 +176,18 @@ export const en: Dict = {
     print: "Print",
     copied: "Copied results to clipboard",
     copyFailed: "Could not copy — try selecting and copying manually.",
+    verdictLabel: "Best fit for your values",
+    verdictTieLabel: "Tied for the lead",
+    verdictTieBody:
+      "These options have the same score and the same number of conflicts. Look closely at your top 3 values to tell them apart.",
+    verdictHeading: "Verdict",
+    scoreOf: (score: number, max: number) => `${score} / ${max} points`,
+    supportN: (n: number) => `${n} supporting`,
+    conflictN: (n: number) => `${n} conflict${n === 1 ? "" : "s"}`,
+    unknownN: (n: number) => `${n} unknown`,
+    unknownCaveat: (n: number) =>
+      `${n} cell${n === 1 ? " is" : "s are"} still "Unknown" — the ranking may change as you learn more.`,
+    detailHeading: "Comparison details",
   },
 
   reset: {
@@ -207,6 +219,83 @@ export const en: Dict = {
       unknown: "Unknown",
       conflict: "Conflict",
     },
+  },
+
+  sortBoard: {
+    viewLabel: "View",
+    focusView: "One at a time",
+    boardView: "Board",
+    progress: (done: number, total: number) => `${done} / ${total} cards`,
+    prompt: "Where does this card belong?",
+    undo: "Undo",
+    skip: "Later",
+    shortcutHint: "Keys 1–5 to choose a group · Z to undo",
+  },
+
+  home: {
+    profileNav: "My profile",
+    statusInProgress: (sorted: number, total: number) =>
+      `In progress · ${sorted}/${total} cards`,
+    statusCompleted: "Completed",
+    resume: "Continue",
+    viewResults: "View results",
+    dataTitle: "Your data",
+    dataBody:
+      "Everything stays in this browser. Export a file to back it up or move to another device.",
+    exportBtn: "Export backup file",
+    importBtn: "Import from file",
+    exported: "Backup file downloaded",
+    nothingToExport: "There is no data to export yet.",
+    importConfirmTitle: "Overwrite current data?",
+    importConfirmBody: (n: number) =>
+      `The file holds data for ${n} deck${n === 1 ? "" : "s"}. Your current progress for ${n === 1 ? "that deck" : "those decks"} in this browser will be replaced.`,
+    importConfirm: "Import and overwrite",
+    imported: "Data imported",
+    importInvalid:
+      "Invalid file — choose a backup file exported by this app.",
+  },
+
+  profile: {
+    titleEn: "Your career profile",
+    titleVi: "Hồ sơ nghề nghiệp của bạn",
+    eyebrow: "All 4 decks together",
+    intro:
+      "Each deck looks at you from a different angle. Put them side by side to see the whole picture.",
+    completed: (done: number, total: number) =>
+      `${done} of ${total} decks completed`,
+    valuesTitle: "Core values",
+    valuesHint: "Your top 8, in priority order",
+    skillsTitle: "Motivated skills",
+    skillsHint: "You enjoy them and do them well",
+    skillsDevelopmental: "Want to develop",
+    skillsBurnout: "Burnout risk",
+    interestsTitle: "Occupations to pursue",
+    interestsHint: "The occupations you ranked highest",
+    interestsExplore: "Worth exploring further",
+    leisureTitle: "Priority activities",
+    leisureHint: "The activities you ranked highest",
+    leisureKeep: "Keep active",
+    notStarted: "You haven't started this deck.",
+    inProgress: "This deck is in progress.",
+    start: "Start",
+    resume: "Continue",
+    viewDetail: "View details",
+    more: (n: number) => `+${n} more`,
+    none: "No cards",
+    reflectTitle: "Questions to reflect on",
+    reflect: [
+      "How many of your top 3 values does your current work (or the option you're weighing) honour?",
+      "Which occupation on your pursue list would use your motivated skills the most?",
+      "Which burnout-risk skill takes up most of your time — can you do less of it?",
+      "Which priority activity outside work is being neglected, and what could you do for it this week?",
+    ],
+    copy: "Copy profile",
+    copied: "Profile copied",
+    copyFailed: "Could not copy — try selecting and copying manually.",
+    print: "Print",
+    empty: "Complete at least one deck to start seeing your profile.",
+    clipboardHeader: "CAREER PROFILE",
+    linkFromResults: "View combined profile",
   },
 
   skills: {
