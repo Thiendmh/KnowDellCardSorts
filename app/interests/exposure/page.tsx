@@ -1,5 +1,5 @@
-import { InterestsExposureClient } from "@/components/interests/InterestsExposureClient";
+import { RankedRatingClient } from "@/components/ranked-deck/RankedRatingClient";
 
-export default function InterestsExposurePage() {
-  return <InterestsExposureClient />;
+export default function Page() {
+  return <RankedRatingClient deckId="interests" />;
 }

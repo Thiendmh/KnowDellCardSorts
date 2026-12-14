@@ -33,9 +33,9 @@ export function computeInterestInsights(
   const rankedSet = new Set(state.rankedTopN);
 
   for (const card of cards) {
-    const bucket = state.interestBuckets[card.id];
+    const bucket = state.buckets[card.id];
     if (!bucket || bucket === "unsorted") continue;
-    const exposure: ExposureLevel | undefined = state.exposure[card.id];
+    const exposure: ExposureLevel | undefined = state.rating[card.id];
 
     if (rankedSet.has(card.id)) {
       pursueNow += 1;

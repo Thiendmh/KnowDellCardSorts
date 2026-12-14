@@ -10,9 +10,10 @@ npm run build      # Production build (runs ESLint + TS check)
 npm run start      # Serve production build
 npm run lint       # next lint
 npm run typecheck  # tsc --noEmit
+npm test           # Vitest (tests/**/*.test.ts) — pure libs + stores
 ```
 
-No test runner is configured. Verify changes by running `npm run build` (catches TS + ESLint) and walking through the flow in the browser.
+Tests cover scoring/insights libs, the ranked-deck store and its v1→v2 migration. There are no component tests: after UI changes run `npm run build` and walk the flow in the browser. Don't run `npm run build` while `npm run dev` is running — both write `.next/`.
 
 ## Architecture
 
@@ -27,7 +28,16 @@ Four independent card-sorting decks share the same layout shell, UI primitives, 
 | Occupational Interests | 52 | `occupational-interest-v1` | `/interests` → `/interests/sort` → `/interests/rank` → `/interests/exposure` → `/interests/results` |
 | Leisure Activities | 48 | `leisure-activities-v1` | `/leisure` → `/leisure/sort` → `/leisure/rank` → `/leisure/frequency` → `/leisure/results` |
 
-`components/interests/*` and `components/leisure/*` (and their stores/libs) are near-identical copies — a change to one almost always needs the same change in the other.
+### Ranked decks (Occupational Interests + Leisure Activities)
+
+These two share one flow (sort → rank top N → rate → results) and one implementation:
+
+- `components/ranked-deck/` — the screens (`RankedLandingClient`, `RankedSortClient`, `RankedRankClient`, `RankedRatingClient`, `RankedResultsClient`). Route files pass only `deckId="interests" | "leisure"` (functions can't cross the server→client boundary); `useRankedDeck(deckId)` resolves the definition.
+- `components/ranked-deck/decks/{interests,leisure}.ts` — everything that differs: colours, routes, level/group ids, styles, an i18n adapter (`strings(t)` maps `t.interests` / `t.leisure` onto one `RankedDeckStrings` shape), and the deck's own `groupCards` / `buildInsights`.
+- `store/createRankedDeckStore.ts` — store factory. State is `{ buckets, rankSize, rankedTopN, rating, currentStep, lastUpdatedAt }` for both decks (`rating` = exposure / frequency). Persist **version 2**; `migrateRankedDeckState` renames the v1 fields (`interestBuckets`/`exposure`, `activityBuckets`/`frequency`). Storage keys are unchanged. If you change the persisted shape again, bump the version and extend the migration — users have saved sessions.
+- Classification rules stay per deck in `lib/occupationalInterest*.ts` / `lib/leisureActivities*.ts`; they genuinely differ.
+
+To change a ranked-deck screen, edit it once in `components/ranked-deck/`. To change something for one deck only, add a field to `RankedDeckDef` rather than branching on `deck.id`.
 
 Each deck has its own Zustand store and `resetAll()` that clears **only its own** localStorage key — never the other deck's.
 
@@ -66,6 +76,7 @@ Each page checks prerequisites and redirects if unmet, always inside `useEffect`
 - `/results` → `/choices` if matrix incomplete
 - `/skills/proficiency` → `/skills/enjoyment` if `canContinueFromEnjoyment().ok === false`
 - `/skills/results` → `/skills/proficiency` if `isProficiencyComplete() === false`
+- Ranked decks: rank → sort, rating → rank, results → the **earliest** unfinished step (sort, then rank, then rating)
 
 ### i18n
 
@@ -87,7 +98,7 @@ There is **no language toggle that hides text** — both languages show simultan
 
 ### Desktop vs mobile interaction
 
-Sort pages (both decks) run dual input modes simultaneously:
+All four sort steps render `components/shared/SortBoard` (which owns the DnD context, `SortBucketColumn`s and the `AssignSheet` dialog); each deck only supplies labels, per-bucket badge/colour rules and its `onAssign`. Sort pages run dual input modes simultaneously:
 - **Desktop:** `@dnd-kit/core` — `useDraggable`, `useDroppable`, `DragOverlay`
 - **Mobile:** tapping a card opens a Radix `Dialog` sheet with bucket buttons
 
@@ -156,12 +167,14 @@ Import alias `@/*` maps to the project root (not `src/`).
 
 - `app/` — route files only (`page.tsx`, `layout.tsx`). Thin wrappers around client components.
 - `components/<page>/` — page-specific (`sort/`, `rank/`, `choices/`, `results/`, `skills/`, `landing/`).
+- `components/ranked-deck/` — shared screens + deck definitions for Interests and Leisure.
 - `components/shared/` — reused across pages.
 - `lib/` — pure functions (scoring, insights, validations, clipboard).
 - `hooks/` — `useHydrated`, `useIsMobile`, `useRouteGuard`.
-- `store/` — one Zustand store per deck.
+- `store/` — one Zustand store per deck (`createRankedDeckStore` builds the Interests and Leisure ones).
+- `tests/` — Vitest specs; `tests/setup.ts` provides an in-memory `localStorage`.
 - `data/` — static card arrays and deck registry.
-- `types/` — `index.ts` (Career Values), `motivatedSkills.ts` (Motivated Skills).
+- `types/` — `index.ts` (Career Values), `motivatedSkills.ts`, `rankedDeck.ts` (shared), `occupationalInterest.ts`, `leisureActivities.ts`.
 - `i18n/` — `vi.ts`, `en.ts`, `index.ts` (getDict, pickCardDesc), `useT.ts` (useT, useLanguage).
 
 ## Known constraints

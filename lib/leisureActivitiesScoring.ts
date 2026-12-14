@@ -32,11 +32,11 @@ export function groupLeisureActivities(
   };
   const rankedSet = new Set(state.rankedTopN);
   for (const card of cards) {
-    const bucket = state.activityBuckets[card.id];
+    const bucket = state.buckets[card.id];
     if (!bucket || bucket === "unsorted") continue;
     const group = classifyLeisureActivity(
       bucket,
-      state.frequency[card.id],
+      state.rating[card.id],
       rankedSet.has(card.id),
     );
     out[group].push(card);

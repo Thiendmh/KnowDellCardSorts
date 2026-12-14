@@ -1,32 +1,31 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  DndContext,
-  DragEndEvent,
-  DragOverlay,
-  DragStartEvent,
-  MouseSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
+import { useMemo } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { careerValueCards } from "@/data/careerValueCards";
 import { useCardSortStore } from "@/store/useCardSortStore";
 import { useHydrated } from "@/hooks/useHydrated";
-import { BUCKETS, ALWAYS_LIMIT, type BucketId, type Card } from "@/types";
-import { BucketColumn } from "./BucketColumn";
-import { AssignSheet } from "./AssignSheet";
-import { ValueCard } from "@/components/shared/ValueCard";
+import { BUCKETS, ALWAYS_LIMIT, type BucketId } from "@/types";
 import { ProgressHeader } from "@/components/shared/ProgressHeader";
 import { StickyFooterActions } from "@/components/shared/StickyFooterActions";
+import { SortBoard } from "@/components/shared/SortBoard";
 import { useT } from "@/i18n";
 
 const DECK_STYLE = {
   "--deck-color": "#078a52",
   "--deck-text-color": "#ffffff",
 } as React.CSSProperties;
+
+const NEUTRAL = "border-clay-oat bg-white text-clay-black hover:bg-clay-oat-light";
+
+const OPTION_CLASS: Record<Exclude<BucketId, "unsorted">, string> = {
+  always: "border-matcha-300 bg-[#f0fdf6] text-matcha-800 hover:bg-matcha-300/30",
+  often: NEUTRAL,
+  sometimes: NEUTRAL,
+  seldom: NEUTRAL,
+  never: "border-red-200 bg-[#fff0f0] text-red-800 hover:bg-red-100",
+};
 
 export function SortPageClient() {
   const t = useT();
@@ -37,59 +36,43 @@ export function SortPageClient() {
   const syncRankedFromAlways = useCardSortStore((s) => s.syncRankedFromAlways);
   const setStep = useCardSortStore((s) => s.setStep);
 
-  const [activeCardId, setActiveCardId] = useState<string | null>(null);
-  const [tappedCardId, setTappedCardId] = useState<string | null>(null);
-
-  const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
-  );
-
-  const cardMap = useMemo(
-    () => new Map(careerValueCards.map((c) => [c.id, c])),
-    [],
-  );
-
-  const grouped = useMemo(() => {
-    const g: Record<BucketId, Card[]> = {
-      unsorted: [],
-      always: [],
-      often: [],
-      sometimes: [],
-      seldom: [],
-      never: [],
-    };
+  const { unsortedCount, alwaysCount } = useMemo(() => {
+    let unsorted = 0;
+    let always = 0;
     for (const c of careerValueCards) {
       const b = cardBuckets[c.id] ?? "unsorted";
-      g[b].push(c);
+      if (b === "unsorted") unsorted++;
+      else if (b === "always") always++;
     }
-    return g;
+    return { unsortedCount: unsorted, alwaysCount: always };
   }, [cardBuckets]);
 
-  const unsortedCount = grouped.unsorted.length;
-  const alwaysCount = grouped.always.length;
-  const canContinue = hydrated && unsortedCount === 0 && alwaysCount === ALWAYS_LIMIT;
+  const canContinue =
+    hydrated && unsortedCount === 0 && alwaysCount === ALWAYS_LIMIT;
 
-  const activeCard = activeCardId ? cardMap.get(activeCardId) ?? null : null;
-  const tappedCard = tappedCardId ? cardMap.get(tappedCardId) ?? null : null;
+  const header = (
+    <ProgressHeader
+      step={3}
+      titleEn="Sort your 54 career values"
+      titleVi="Phân loại 54 giá trị nghề nghiệp"
+    />
+  );
 
-  function handleDragStart(e: DragStartEvent) {
-    setActiveCardId(String(e.active.id));
+  if (!hydrated) {
+    return (
+      <main className="min-h-dvh bg-clay-cream" style={DECK_STYLE}>
+        {header}
+        <div className="container max-w-6xl py-6 text-clay-stone">
+          {t.common.loading}
+        </div>
+      </main>
+    );
   }
 
-  function handleDragEnd(e: DragEndEvent) {
-    setActiveCardId(null);
-    if (!e.over) return;
-    const overId = String(e.over.id) as BucketId;
-    const cardId = String(e.active.id);
-    const result = assignCard(cardId, overId);
+  function handleAssign(cardId: string, bucket: BucketId) {
+    // The store enforces the Always cap; we only surface the refusal.
+    const result = assignCard(cardId, bucket);
     if (!result.ok) toast.error(t.sort.toastAlwaysFull(ALWAYS_LIMIT));
-  }
-
-  function handleTapAssign(bucket: BucketId) {
-    if (!tappedCardId) return;
-    const r = assignCard(tappedCardId, bucket);
-    if (!r.ok) toast.error(t.sort.toastAlwaysFull(ALWAYS_LIMIT));
-    setTappedCardId(null);
   }
 
   function handleContinue() {
@@ -102,21 +85,6 @@ export function SortPageClient() {
     router.push("/rank");
   }
 
-  if (!hydrated) {
-    return (
-      <main className="min-h-dvh bg-clay-cream" style={DECK_STYLE}>
-        <ProgressHeader
-          step={3}
-          titleEn="Sort your 54 career values"
-          titleVi="Phân loại 54 giá trị nghề nghiệp"
-        />
-        <div className="container max-w-6xl py-6 text-clay-stone">
-          {t.common.loading}
-        </div>
-      </main>
-    );
-  }
-
   const hint = canContinue
     ? t.sort.ready
     : unsortedCount > 0
@@ -127,46 +95,30 @@ export function SortPageClient() {
 
   return (
     <main className="min-h-dvh bg-clay-cream pb-20" style={DECK_STYLE}>
-      <ProgressHeader
-        step={3}
-        titleEn="Sort your 54 career values"
-        titleVi="Phân loại 54 giá trị nghề nghiệp"
-      />
+      {header}
 
-      <DndContext
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <div className="container max-w-6xl space-y-4 py-4">
-          <BucketColumn
-            bucket="unsorted"
-            cards={grouped.unsorted}
-            onCardTap={(id) => setTappedCardId(id)}
-          />
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {BUCKETS.map((b) => (
-              <BucketColumn
-                key={b}
-                bucket={b}
-                cards={grouped[b]}
-                onCardTap={(id) => setTappedCardId(id)}
-              />
-            ))}
-          </div>
-        </div>
-
-        <DragOverlay>
-          {activeCard ? <ValueCard card={activeCard} compact /> : null}
-        </DragOverlay>
-      </DndContext>
-
-      <AssignSheet
-        card={tappedCard}
-        currentBucket={tappedCardId ? cardBuckets[tappedCardId] ?? null : null}
-        onClose={() => setTappedCardId(null)}
-        onAssign={handleTapAssign}
+      <SortBoard
+        cards={careerValueCards}
+        buckets={cardBuckets}
+        levels={BUCKETS}
+        label={(b) => t.buckets[b]}
+        column={(b, cards) => {
+          const n = cards.length;
+          if (b === "always") {
+            const over = n > ALWAYS_LIMIT;
+            return {
+              labelColor: "var(--deck-color)",
+              count: `${n} / ${ALWAYS_LIMIT}`,
+              tone: over ? "danger" : n === ALWAYS_LIMIT ? "deck" : "neutral",
+              danger: over,
+            };
+          }
+          return { labelColor: b === "never" ? "#c0272d" : undefined, count: n };
+        }}
+        optionClass={OPTION_CLASS}
+        emptyLabel={t.sort.dropHere}
+        returnLabel={t.sort.assignSheetReturn}
+        onAssign={handleAssign}
       />
 
       <StickyFooterActions

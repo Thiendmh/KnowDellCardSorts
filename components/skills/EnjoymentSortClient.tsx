@@ -1,34 +1,34 @@
 "use client";
 
-import React from "react";
-import { useMemo, useState } from "react";
-import {
-  DndContext,
-  DragEndEvent,
-  DragOverlay,
-  DragStartEvent,
-  MouseSensor,
-  useSensor,
-  useSensors,
-} from "@dnd-kit/core";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { motivatedSkillCards } from "@/data/motivatedSkillCards";
 import { useMotivatedSkillsStore } from "@/store/useMotivatedSkillsStore";
 import { useHydrated } from "@/hooks/useHydrated";
-import { ENJOYMENT_LEVELS, type EnjoymentBucket } from "@/types/motivatedSkills";
-import type { Card } from "@/types";
-import { EnjoymentBucketColumn } from "./EnjoymentBucketColumn";
-import { EnjoymentAssignSheet } from "./EnjoymentAssignSheet";
-import { ValueCard } from "@/components/shared/ValueCard";
+import {
+  ENJOYMENT_LEVELS,
+  MIN_PER_ENJOYMENT_BUCKET,
+  type EnjoymentLevel,
+} from "@/types/motivatedSkills";
 import { ProgressHeader } from "@/components/shared/ProgressHeader";
 import { StickyFooterActions } from "@/components/shared/StickyFooterActions";
+import { SortBoard } from "@/components/shared/SortBoard";
 import { useT } from "@/i18n";
 
 const DECK_STYLE = {
   "--deck-color": "#fbbd41",
   "--deck-text-color": "#000000",
 } as React.CSSProperties;
+
+const NEUTRAL = "border-clay-oat bg-white text-clay-black hover:bg-clay-oat-light";
+
+const OPTION_CLASS: Record<EnjoymentLevel, string> = {
+  love: "border-lemon-400 bg-[#fff8e6] text-lemon-700 hover:bg-lemon-400/30",
+  "like-a-lot": "border-lemon-400 bg-[#fff8e6] text-lemon-700 hover:bg-lemon-400/20",
+  like: NEUTRAL,
+  dislike: NEUTRAL,
+  hate: "border-red-200 bg-[#fff0f0] text-red-800 hover:bg-red-100",
+};
 
 export function EnjoymentSortClient() {
   const t = useT();
@@ -40,93 +40,16 @@ export function EnjoymentSortClient() {
     (s) => s.canContinueFromEnjoyment,
   );
   const setStep = useMotivatedSkillsStore((s) => s.setStep);
+  const e = t.skills.enjoyment;
 
-  const [activeCardId, setActiveCardId] = useState<string | null>(null);
-  const [tappedCardId, setTappedCardId] = useState<string | null>(null);
-
-  const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 6 } }),
+  const header = (
+    <ProgressHeader step={2} total={3} titleEn={e.titleEn} titleVi={e.titleVi} />
   );
-
-  const cardMap = useMemo(
-    () => new Map(motivatedSkillCards.map((c) => [c.id, c])),
-    [],
-  );
-
-  const grouped = useMemo(() => {
-    const g: Record<EnjoymentBucket, Card[]> = {
-      unsorted: [],
-      love: [],
-      "like-a-lot": [],
-      like: [],
-      dislike: [],
-      hate: [],
-    };
-    for (const c of motivatedSkillCards) {
-      const b = enjoymentBuckets[c.id] ?? "unsorted";
-      g[b].push(c);
-    }
-    return g;
-  }, [enjoymentBuckets]);
-
-  const unsortedCount = grouped.unsorted.length;
-  const validation = hydrated ? canContinueFromEnjoyment() : { ok: false as const };
-  const canContinue = validation.ok;
-
-  const activeCard = activeCardId ? cardMap.get(activeCardId) ?? null : null;
-  const tappedCard = tappedCardId ? cardMap.get(tappedCardId) ?? null : null;
-
-  function handleDragStart(e: DragStartEvent) {
-    setActiveCardId(String(e.active.id));
-  }
-
-  function handleDragEnd(e: DragEndEvent) {
-    setActiveCardId(null);
-    if (!e.over) return;
-    const overId = String(e.over.id) as EnjoymentBucket;
-    const cardId = String(e.active.id);
-    assignEnjoyment(cardId, overId);
-  }
-
-  function handleTapAssign(bucket: EnjoymentBucket) {
-    if (!tappedCardId) return;
-    assignEnjoyment(tappedCardId, bucket);
-    setTappedCardId(null);
-  }
-
-  function handleContinue() {
-    const result = canContinueFromEnjoyment();
-    if (!result.ok) {
-      if (result.error.code === "UNSORTED_REMAINING") {
-        toast.error(
-          t.skills.enjoyment.toastUnsorted(result.error.unsortedCount ?? 0),
-        );
-      } else if (
-        result.error.code === "BUCKET_UNDERFILLED" &&
-        result.error.bucket
-      ) {
-        toast.error(
-          t.skills.enjoyment.toastBucketUnderfilled(
-            t.skills.enjoyment.buckets[result.error.bucket],
-            result.error.need ?? 0,
-          ),
-        );
-      }
-      return;
-    }
-    setStep(3);
-    router.push("/skills/proficiency");
-  }
 
   if (!hydrated) {
     return (
       <main className="min-h-dvh bg-clay-cream" style={DECK_STYLE}>
-        <ProgressHeader
-          step={2}
-          total={3}
-          titleEn={t.skills.enjoyment.titleEn}
-          titleVi={t.skills.enjoyment.titleVi}
-        />
+        {header}
         <div className="container max-w-6xl py-6 text-clay-stone">
           {t.common.loading}
         </div>
@@ -134,55 +57,59 @@ export function EnjoymentSortClient() {
     );
   }
 
+  const unsortedCount = motivatedSkillCards.filter(
+    (c) => (enjoymentBuckets[c.id] ?? "unsorted") === "unsorted",
+  ).length;
+  const canContinue = canContinueFromEnjoyment().ok;
+
+  function handleContinue() {
+    const result = canContinueFromEnjoyment();
+    if (!result.ok) {
+      const { code, bucket, need, unsortedCount: n } = result.error;
+      if (code === "UNSORTED_REMAINING") {
+        toast.error(e.toastUnsorted(n ?? 0));
+      } else if (code === "BUCKET_UNDERFILLED" && bucket) {
+        toast.error(e.toastBucketUnderfilled(e.buckets[bucket], need ?? 0));
+      }
+      return;
+    }
+    setStep(3);
+    router.push("/skills/proficiency");
+  }
+
   const hint = canContinue
     ? "—"
     : unsortedCount > 0
-      ? t.skills.enjoyment.toastUnsorted(unsortedCount)
-      : t.skills.enjoyment.subtitle;
+      ? e.toastUnsorted(unsortedCount)
+      : e.subtitle;
 
   return (
     <main className="min-h-dvh bg-clay-cream pb-20" style={DECK_STYLE}>
-      <ProgressHeader
-        step={2}
-        total={3}
-        titleEn={t.skills.enjoyment.titleEn}
-        titleVi={t.skills.enjoyment.titleVi}
-      />
+      {header}
 
-      <DndContext
-        sensors={sensors}
-        onDragStart={handleDragStart}
-        onDragEnd={handleDragEnd}
-      >
-        <div className="container max-w-6xl space-y-4 py-4">
-          <EnjoymentBucketColumn
-            bucket="unsorted"
-            cards={grouped.unsorted}
-            onCardTap={(id) => setTappedCardId(id)}
-          />
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {ENJOYMENT_LEVELS.map((b) => (
-              <EnjoymentBucketColumn
-                key={b}
-                bucket={b}
-                cards={grouped[b]}
-                onCardTap={(id) => setTappedCardId(id)}
-              />
-            ))}
-          </div>
-        </div>
-        <DragOverlay>
-          {activeCard ? <ValueCard card={activeCard} compact /> : null}
-        </DragOverlay>
-      </DndContext>
-
-      <EnjoymentAssignSheet
-        card={tappedCard}
-        currentBucket={
-          tappedCardId ? (enjoymentBuckets[tappedCardId] ?? null) : null
-        }
-        onClose={() => setTappedCardId(null)}
-        onAssign={handleTapAssign}
+      <SortBoard
+        cards={motivatedSkillCards}
+        buckets={enjoymentBuckets}
+        levels={ENJOYMENT_LEVELS}
+        label={(b) => e.buckets[b]}
+        column={(b, cards) => {
+          const n = cards.length;
+          if (b === "unsorted") return { count: n };
+          return {
+            labelColor:
+              b === "love" || b === "like-a-lot"
+                ? "var(--deck-color)"
+                : b === "hate"
+                  ? "#c0272d"
+                  : undefined,
+            count: e.counterBelow(n),
+            tone: n < MIN_PER_ENJOYMENT_BUCKET ? "danger" : "deck",
+          };
+        }}
+        optionClass={OPTION_CLASS}
+        emptyLabel={e.dropHere}
+        returnLabel={e.assignSheetReturn}
+        onAssign={assignEnjoyment}
       />
 
       <StickyFooterActions

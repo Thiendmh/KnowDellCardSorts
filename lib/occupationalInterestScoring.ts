@@ -37,11 +37,11 @@ export function groupInterestsByCategory(
   };
   const rankedSet = new Set(state.rankedTopN);
   for (const card of cards) {
-    const bucket = state.interestBuckets[card.id];
+    const bucket = state.buckets[card.id];
     if (!bucket || bucket === "unsorted") continue;
     const group = classifyInterest(
       bucket,
-      state.exposure[card.id],
+      state.rating[card.id],
       rankedSet.has(card.id),
     );
     out[group].push(card);

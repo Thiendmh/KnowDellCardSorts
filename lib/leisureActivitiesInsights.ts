@@ -24,9 +24,9 @@ export function computeLeisureInsights(
   const rankedSet = new Set(state.rankedTopN);
 
   for (const card of cards) {
-    const bucket = state.activityBuckets[card.id];
+    const bucket = state.buckets[card.id];
     if (!bucket || bucket === "unsorted") continue;
-    const frequency = state.frequency[card.id];
+    const frequency = state.rating[card.id];
 
     if (rankedSet.has(card.id)) {
       priority += 1;

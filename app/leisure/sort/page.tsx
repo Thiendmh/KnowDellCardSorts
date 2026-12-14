@@ -1,5 +1,5 @@
-import { LeisureSortClient } from "@/components/leisure/LeisureSortClient";
+import { RankedSortClient } from "@/components/ranked-deck/RankedSortClient";
 
-export default function LeisureSortPage() {
-  return <LeisureSortClient />;
+export default function Page() {
+  return <RankedSortClient deckId="leisure" />;
 }

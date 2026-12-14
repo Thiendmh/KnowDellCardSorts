@@ -1,3 +1,5 @@
+import type { RankedDeckState } from "./rankedDeck";
+
 export type InterestLevel =
   | "very-high"
   | "high"
@@ -30,9 +32,11 @@ export const EXPOSURE_LEVELS: ExposureLevel[] = [
   "none",
 ];
 
-export type RankSize = 3 | 5 | 8;
-export const RANK_SIZES: RankSize[] = [3, 5, 8];
-export const DEFAULT_RANK_SIZE: RankSize = 5;
+export {
+  RANK_SIZES,
+  DEFAULT_RANK_SIZE,
+  type RankSize,
+} from "./rankedDeck";
 
 export type InterestGroup =
   | "pursue-now"
@@ -51,11 +55,11 @@ export const INTEREST_GROUPS_ORDERED: InterestGroup[] = [
 // Also the floor that makes even the smallest RankSize (3) feasible.
 export const MIN_PER_INTEREST_BUCKET = 3;
 
-export interface OccupationalInterestState {
-  interestBuckets: Record<string, InterestBucket>;
-  rankSize: RankSize;
-  rankedTopN: string[];
-  exposure: Record<string, ExposureLevel>;
-  currentStep: 1 | 2 | 3 | 4 | 5;
-  lastUpdatedAt: number;
-}
+// Only "very-high" cards can be ranked into the top N.
+export const RANK_ELIGIBLE_INTEREST_BUCKET: InterestLevel = "very-high";
+
+/** `buckets` = interest level, `rating` = exposure. */
+export type OccupationalInterestState = RankedDeckState<
+  InterestLevel,
+  ExposureLevel
+>;

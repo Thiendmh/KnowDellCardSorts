@@ -1,5 +1,5 @@
-import { InterestsLandingClient } from "@/components/interests/InterestsLandingClient";
+import { RankedLandingClient } from "@/components/ranked-deck/RankedLandingClient";
 
-export default function InterestsLandingPage() {
-  return <InterestsLandingClient />;
+export default function Page() {
+  return <RankedLandingClient deckId="interests" />;
 }
