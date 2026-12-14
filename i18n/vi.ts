@@ -49,48 +49,54 @@ export const vi = {
   } as Record<string, string>,
 
   landing: {
-    heroBadge: "Bộ thẻ Knowdell · Lab coaching nghề nghiệp",
-    heroTitle: "Bộ thẻ Knowdell",
-    heroSubtitle: "Sắp xếp giá trị, kỹ năng, sở thích — hiểu rõ chính mình",
+    navStart: "Bắt đầu",
+    heroEyebrow: "Knowdell Card Sorts · Tự khai vấn nghề nghiệp",
+    heroTitleAccent: "Hiểu bản thân",
+    heroTitleRest: "trước khi chọn hướng đi cho mình",
     heroDesc:
-      "Một bộ công cụ tự khai vấn giúp bạn hiểu sâu về giá trị, kỹ năng, sở thích và hoạt động giải trí của bản thân để có lựa chọn nghề nghiệp và cuộc sống phù hợp hơn.",
-    ctaTry: "Chọn bộ thẻ để bắt đầu",
-    ctaLearn: "Tìm hiểu phương pháp",
+      "Bốn bộ thẻ giúp bạn gọi tên điều mình coi trọng, kỹ năng mình thích dùng và lĩnh vực cuốn hút mình, để mỗi quyết định về công việc và cuộc sống có cơ sở hơn.",
+    ctaTry: "Chọn bộ thẻ",
+    ctaLearn: "Phương pháp này là gì?",
+    heroTrust: ["Miễn phí", "Không cần đăng nhập", "Dữ liệu chỉ lưu trên máy bạn"],
 
-    methodologyTitle: "Phương pháp Knowdell Card Sort là gì?",
-    methodologyBody:
-      "Được phát triển bởi TS. Richard Knowdell — chuyên gia coaching nghề nghiệp với hơn 40 năm kinh nghiệm. Mỗi bộ thẻ là một bài tập sắp xếp ngắn, trực quan: bạn phân loại các thẻ theo mức độ quan trọng, rồi xếp thứ tự ưu tiên để khám phá động lực thật sự đằng sau các lựa chọn.",
-    methodologyWhoTitle: "Phù hợp với ai",
-    methodologyWhoBody:
-      "Người đang cân nhắc chuyển nghề, bạn trẻ định hướng sự nghiệp, coach / mentor cần công cụ làm việc với coachee, hoặc bất kỳ ai muốn kiểm điểm lại các ưu tiên cuộc sống.",
-
-    decksTitle: "4 bộ thẻ Knowdell",
-    decksSubtitle: "Mỗi bộ tập trung vào một khía cạnh khác nhau của sự tự hiểu bản thân.",
+    decksEyebrow: "Bốn bộ thẻ",
+    decksTitle: "Bắt đầu từ điều bạn đang băn khoăn",
+    decksSubtitle:
+      "Mỗi bộ trả lời một câu hỏi riêng và mất khoảng 15–25 phút. Làm bộ nào trước cũng được, tiến trình được lưu tự động.",
+    cardCount: (n: number) => `${n} thẻ`,
     comingSoon: "Sắp ra mắt",
-    available: "Đã có",
-    tryNow: "Thử ngay",
-    deckExampleLabel: "Ví dụ thẻ",
-    purposeLabel: "Mục đích",
+    tryNow: "Bắt đầu",
 
-    howItWorksTitle: "Cách thức hoạt động",
+    howEyebrow: "Cách làm",
+    howItWorksTitle: "Ba bước, theo nhịp của bạn",
+    howItWorksSubtitle:
+      "Không có đáp án đúng hay sai. Bạn có thể dừng giữa chừng và quay lại sau.",
     howItWorksSteps: [
       {
-        title: "Phân loại thẻ",
-        body: "Xếp từng thẻ vào một nhóm — từ \"rất thích\" đến \"không quan tâm\" — để nhanh chóng lọc ra những điều thực sự phù hợp.",
+        title: "Phân loại từng thẻ",
+        body: "Mỗi lần một thẻ. Bạn xếp nó vào một mức, từ rất quan trọng đến không quan tâm, theo cảm nhận đầu tiên.",
       },
       {
-        title: "Đi sâu hơn",
-        body: "Nhìn kỹ hơn những thẻ quan trọng nhất: xếp hạng, đánh giá thêm một chiều, hoặc đối chiếu với các lựa chọn trong cuộc sống.",
+        title: "Chọn ra điều cốt lõi",
+        body: "Với những thẻ đứng đầu, bạn xếp hạng hoặc đánh giá thêm một chiều nữa để thấy đâu là ưu tiên thật sự.",
       },
       {
-        title: "Khám phá kết quả",
-        body: "Nhận kết quả cá nhân hoá — điều gì thúc đẩy bạn, điều gì nên theo đuổi, và nên tập trung vào đâu.",
+        title: "Đọc kết quả",
+        body: "Bạn nhận một bản tóm tắt để in hoặc lưu lại, và có thể ghép cả bốn bộ thành một hồ sơ chung.",
       },
     ],
 
-    finalCtaTitle: "Sẵn sàng bắt đầu?",
-    finalCtaBody:
-      "Chọn một bộ thẻ — mỗi bộ chỉ mất khoảng 15–25 phút.",
+    methodologyEyebrow: "Phương pháp",
+    methodologyTitle: "Buộc phải chọn thì mới thấy mình ưu tiên gì",
+    methodologyBody:
+      "Knowdell Card Sort do Richard Knowdell, chuyên gia tư vấn nghề nghiệp với hơn 40 năm kinh nghiệm, phát triển. Thay vì trả lời bảng hỏi, bạn xem từng thẻ và quyết định nó quan trọng với mình đến đâu. Chính việc phải chọn làm lộ ra những ưu tiên mà bình thường khó gọi thành tên.",
+    methodologyWhoTitle: "Phù hợp nếu bạn",
+    methodologyWho: [
+      "Đang cân nhắc chuyển việc hoặc đổi nghề",
+      "Mới đi làm và chưa rõ hướng đi",
+      "Là coach hoặc mentor cần công cụ làm việc cùng người được khai vấn",
+      "Muốn nhìn lại các ưu tiên của mình",
+    ],
   },
 
   instructions: {
