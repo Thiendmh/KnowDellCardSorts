@@ -73,8 +73,8 @@ export function BackupPanel() {
   }
 
   return (
-    <section className="border-t border-clay-oat-light px-6 py-10 sm:px-10 no-print">
-      <div className="mx-auto flex max-w-5xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <section className="border-t border-clay-oat py-10 no-print">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="max-w-xl">
           <h2 className="text-base font-bold text-clay-black">{h.dataTitle}</h2>
           <p className="mt-1 text-sm leading-relaxed text-clay-stone">

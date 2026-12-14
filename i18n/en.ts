@@ -50,48 +50,54 @@ export const en: Dict = {
   } as Record<string, string>,
 
   landing: {
-    heroBadge: "Knowdell Card Decks · Career coaching lab",
-    heroTitle: "Knowdell Card Decks",
-    heroSubtitle: "Sort values, skills, and interests — know yourself better",
+    navStart: "Get started",
+    heroEyebrow: "Knowdell Card Sorts · Career self-coaching",
+    heroTitleAccent: "Know yourself",
+    heroTitleRest: "before you choose your own path",
     heroDesc:
-      "A self-coaching toolkit that helps you understand your values, skills, interests, and leisure preferences so you can make career and life choices that actually fit.",
-    ctaTry: "Choose a deck to begin",
-    ctaLearn: "Learn about the method",
+      "Four card decks help you name what you value, which skills you enjoy using and which fields draw you in, so your decisions about work and life rest on something solid.",
+    ctaTry: "Choose a deck",
+    ctaLearn: "What is this method?",
+    heroTrust: ["Free", "No sign-up", "Your data stays on your device"],
 
-    methodologyTitle: "What is the Knowdell Card Sort method?",
-    methodologyBody:
-      "Developed by Dr. Richard Knowdell — a career coach with 40+ years of experience. Each deck is a short, hands-on sorting exercise: you group cards by importance, then rank your top priorities to surface the real drivers behind your choices.",
-    methodologyWhoTitle: "Who it's for",
-    methodologyWhoBody:
-      "People considering a career change, early-career professionals navigating direction, coaches and mentors who need a working tool with their coachee, or anyone wanting to re-examine life priorities.",
-
-    decksTitle: "The 4 Knowdell decks",
-    decksSubtitle: "Each deck zooms in on a different dimension of self-knowledge.",
+    decksEyebrow: "Four decks",
+    decksTitle: "Start with the question on your mind",
+    decksSubtitle:
+      "Each deck answers one question and takes about 15–25 minutes. Do them in any order; your progress is saved automatically.",
+    cardCount: (n: number) => `${n} cards`,
     comingSoon: "Coming soon",
-    available: "Available",
-    tryNow: "Try now",
-    deckExampleLabel: "Example card",
-    purposeLabel: "Purpose",
+    tryNow: "Start",
 
-    howItWorksTitle: "How it works",
+    howEyebrow: "How it works",
+    howItWorksTitle: "Three steps, at your own pace",
+    howItWorksSubtitle:
+      "There are no right or wrong answers. You can stop midway and come back later.",
     howItWorksSteps: [
       {
-        title: "Sort cards into groups",
-        body: "Place each card into a category — from \"love it\" to \"no interest\" — to quickly narrow the full deck down to what resonates.",
+        title: "Sort each card",
+        body: "One card at a time. You place it on a level, from very important to not for me, going with your first reaction.",
       },
       {
-        title: "Refine your top picks",
-        body: "Go deeper on the cards that matter: rank them, rate a second dimension, or compare them against your life choices.",
+        title: "Pick what is core",
+        body: "For the cards at the top, you rank them or rate one more dimension to see which priorities really lead.",
       },
       {
-        title: "Discover your results",
-        body: "Get a personalized breakdown — what drives you, what you should lean into, and where to focus next.",
+        title: "Read your results",
+        body: "You get a summary to print or keep, and you can combine all four decks into one profile.",
       },
     ],
 
-    finalCtaTitle: "Ready to begin?",
-    finalCtaBody:
-      "Pick a deck — each takes about 15–25 minutes.",
+    methodologyEyebrow: "The method",
+    methodologyTitle: "Having to choose shows what you put first",
+    methodologyBody:
+      "The Knowdell Card Sort was developed by Richard Knowdell, a career counselor with more than 40 years of experience. Instead of answering a questionnaire, you look at each card and decide how much it matters to you. Having to choose brings out priorities that are usually hard to put into words.",
+    methodologyWhoTitle: "A good fit if you",
+    methodologyWho: [
+      "Are weighing a job or career change",
+      "Are early in your career and unsure of your direction",
+      "Coach or mentor others and need a tool to work through together",
+      "Want to take a fresh look at your priorities",
+    ],
   },
 
   instructions: {
