@@ -129,6 +129,8 @@ Results render in `SKILL_GROUPS_ORDERED = ["motivated","developmental","burnout"
 
 `computeChoiceStats(matrix, choiceId, rankedTop8)` returns `{ totalScore, unknownCount, supportCount, conflictCount }`. Key rule: `"unknown"` is **excluded** from `totalScore`. `isMatrixComplete()` gates the `/results` transition.
 
+`rankChoices()` orders choices by score, then fewer conflicts, then fewer unknowns, and marks every choice equal on score **and** conflicts as a leader. `components/results/ChoiceVerdict` renders that at the top of `/results`: a single best fit, or an explicit tie — never an arbitrary winner.
+
 ### Shared components
 
 **`ProgressHeader`** — props: `step` (2–6), `titleEn`, `titleVi`, `total? = 5`. `displayStep = step - 1`. Pass `total={3}` from Skills pages; Career Values pages omit it (default 5).
@@ -145,6 +147,10 @@ Results render in `SKILL_GROUPS_ORDERED = ["motivated","developmental","burnout"
 
 - `lib/deckProgress.ts` (pure) + `hooks/useDeckProgress.ts` — status (`not-started` / `in-progress` / `completed`), sorted count and `resumeHref` (first unfinished step) for each deck. The landing deck cards use it; keep it in step with the route guards when a flow changes.
 - `lib/backup.ts` + `components/landing/BackupPanel.tsx` — export/import of the four localStorage entries as one JSON file. Entries keep zustand's `{ state, version }` envelope, so importing an old backup goes through each store's `migrate` via `persist.rehydrate()`. A new deck needs its key added to `BACKUP_KEYS` and the zod schema.
+
+### Combined profile (`/profile`)
+
+`components/profile/ProfilePageClient.tsx` puts the four decks side by side: top 8 values, motivated / developmental / burnout skills, ranked occupations, ranked leisure activities, plus static reflection questions. It reuses each deck's own grouping function and `useDeckProgress`; a deck that isn't finished shows its status and a link to resume. Career Values counts as ready once the top 8 is ranked (the choices matrix is not required). It deliberately makes **no cross-deck interpretation** — it only juxtaposes. Linked from the landing nav, the landing deck section, and every results page (`components/shared/ProfileLink`).
 
 ### Deck registry
 

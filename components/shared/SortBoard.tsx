@@ -208,14 +208,17 @@ export function SortBoard<B extends string>({
     const total = cards.length;
     const done = total - unsorted.length;
     return (
-      <div className="container max-w-xl space-y-4 py-4" data-sort-view="focus">
-        {toolbar}
+      <div className="container max-w-xl space-y-3 py-4" data-sort-view="focus">
+        {/* The caller's header (a sorted counter) would repeat the progress below. */}
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-mono text-sm font-bold text-clay-charcoal">
+            {s.progress(done, total)}
+          </span>
+          {viewToggle}
+        </div>
 
         <div>
-          <div className="mb-1.5 flex items-baseline justify-between text-xs text-clay-stone">
-            <span>{s.prompt}</span>
-            <span className="font-mono font-bold">{s.progress(done, total)}</span>
-          </div>
+          <div className="mb-1.5 text-sm text-clay-stone">{s.prompt}</div>
           <div className="h-1.5 overflow-hidden rounded-full bg-clay-oat-light">
             <div
               className="h-full rounded-full bg-[var(--deck-color,#078a52)] transition-all duration-300"

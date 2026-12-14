@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/accordion";
 import { ProgressHeader } from "@/components/shared/ProgressHeader";
 import { ResetDialog } from "@/components/shared/ResetDialog";
+import { ProfileLink } from "@/components/shared/ProfileLink";
 import { ValueCard } from "@/components/shared/ValueCard";
 import { buildRankedDeckClipboardText } from "@/lib/rankedDeckClipboard";
 import type { Card } from "@/types";
@@ -116,7 +117,10 @@ export function RankedResultsClient({ deckId }: { deckId: RankedDeckId }) {
           />
         ))}
 
-        <ResultsActions deck={deck} s={s} grouped={grouped} rating={rating} />
+        <div className="flex flex-wrap items-center gap-2">
+          <ResultsActions deck={deck} s={s} grouped={grouped} rating={rating} />
+          <ProfileLink />
+        </div>
       </div>
     </main>
   );

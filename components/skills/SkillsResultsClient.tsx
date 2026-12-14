@@ -1,5 +1,6 @@
 "use client";
 
+import { ProfileLink } from "@/components/shared/ProfileLink";
 import React from "react";
 import { useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -91,8 +92,9 @@ export function SkillsResultsClient() {
             />
           ))}
         </div>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-wrap items-center gap-2">
           <SkillsResultActions />
+          <ProfileLink />
         </div>
       </div>
     </main>

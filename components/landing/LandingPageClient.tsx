@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, LayoutDashboard } from "lucide-react";
 import { useT, useLanguage } from "@/i18n";
 import { DeckGrid } from "./DeckGrid";
 import { BackupPanel } from "./BackupPanel";
@@ -48,8 +48,16 @@ export function LandingPageClient() {
             </button>
           </div>
           <Link
+            href="/profile"
+            aria-label={t.home.profileNav}
+            className="clay-btn inline-flex min-h-9 items-center gap-1.5 rounded-full border border-clay-oat px-3 text-sm font-semibold text-clay-black hover:bg-clay-oat-light"
+          >
+            <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.home.profileNav}</span>
+          </Link>
+          <Link
             href="#decks"
-            className="clay-btn clay-btn-pop inline-flex items-center gap-1.5 rounded-full bg-clay-black px-4 py-2 text-sm font-semibold text-white shadow-clay hover:bg-matcha-600"
+            className="clay-btn clay-btn-pop hidden items-center gap-1.5 rounded-full bg-clay-black px-4 py-2 text-sm font-semibold text-white shadow-clay hover:bg-matcha-600 sm:inline-flex"
           >
             {lang === "en" ? "Start Sorting" : "Bắt đầu"}
             <ArrowRight className="h-4 w-4" />
@@ -131,6 +139,18 @@ export function LandingPageClient() {
           <div className="mt-10">
             <DeckGrid />
           </div>
+          <Link
+            href="/profile"
+            className="clay-btn mt-4 flex items-center justify-between gap-4 rounded-2xl border border-dashed border-clay-silver px-5 py-4 hover:border-solid hover:border-clay-black hover:bg-white"
+          >
+            <span>
+              <span className="block font-bold text-clay-black">
+                {lang === "en" ? t.profile.titleEn : t.profile.titleVi}
+              </span>
+              <span className="block text-sm text-clay-stone">{t.profile.intro}</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

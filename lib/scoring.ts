@@ -1,4 +1,4 @@
-import type { ChoiceStats, Matrix } from "@/types";
+import type { Choice, ChoiceStats, Matrix } from "@/types";
 
 export function computeChoiceStats(
   matrix: Matrix,
@@ -36,4 +36,48 @@ export function isMatrixComplete(
     }
   }
   return true;
+}
+
+/** Highest support value a single card can give a choice. */
+export const MAX_SUPPORT = 3;
+
+export interface RankedChoice {
+  choice: Choice;
+  stats: ChoiceStats;
+  /** Shares the best score and the fewest conflicts at that score. */
+  isLeader: boolean;
+}
+
+/**
+ * Orders choices by total score, then fewer conflicts, then fewer unknowns.
+ * Choices equal on score and conflicts are all leaders — the tool does not
+ * pretend to break a tie it has no basis for.
+ */
+export function rankChoices(
+  matrix: Matrix,
+  choices: Choice[],
+  rankedTop8: string[],
+): { rows: RankedChoice[]; maxScore: number } {
+  const rows = choices
+    .map((choice) => ({
+      choice,
+      stats: computeChoiceStats(matrix, choice.id, rankedTop8),
+    }))
+    .sort(
+      (a, b) =>
+        b.stats.totalScore - a.stats.totalScore ||
+        a.stats.conflictCount - b.stats.conflictCount ||
+        a.stats.unknownCount - b.stats.unknownCount,
+    );
+  const top = rows[0]?.stats;
+  return {
+    rows: rows.map((r) => ({
+      ...r,
+      isLeader:
+        !!top &&
+        r.stats.totalScore === top.totalScore &&
+        r.stats.conflictCount === top.conflictCount,
+    })),
+    maxScore: rankedTop8.length * MAX_SUPPORT,
+  };
 }

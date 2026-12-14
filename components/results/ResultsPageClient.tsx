@@ -1,5 +1,7 @@
 "use client";
 
+import { ChoiceVerdict } from "./ChoiceVerdict";
+import { ProfileLink } from "@/components/shared/ProfileLink";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useCardSortStore } from "@/store/useCardSortStore";
@@ -67,6 +69,8 @@ export function ResultsPageClient() {
       />
 
       <section className="container max-w-5xl space-y-8 py-6">
+        <ChoiceVerdict />
+
         <div>
           <h2 className="mb-4 text-xl font-semibold">
             {t.results.top8Heading}
@@ -76,7 +80,7 @@ export function ResultsPageClient() {
 
         <div>
           <h2 className="mb-4 text-xl font-semibold">
-            {t.results.comparisonHeading}
+            {t.results.detailHeading}
           </h2>
           <ComparisonTable />
         </div>
@@ -88,8 +92,9 @@ export function ResultsPageClient() {
           <InsightsPanel />
         </div>
 
-        <div className="border-t pt-4">
+        <div className="flex flex-wrap items-center gap-2 border-t pt-4">
           <ResultActions />
+          <ProfileLink />
         </div>
 
         <div className="no-print">
